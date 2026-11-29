@@ -74,7 +74,8 @@ def _bound_roles(history) -> set[str]:
 
 
 def _wire(unit: str | None, value: float | None) -> tuple[str | None, float | None]:
-    symbol = (unit or "").strip() or None
+    raw = (unit or "").strip()
+    symbol = raw if raw else None
     if value is None:
         return symbol, None
     return symbol, float(value)
