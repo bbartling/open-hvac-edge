@@ -60,6 +60,8 @@ Details, including which routes are actually served on each Pi: [examples/edge-m
 
 `central/` runs on a Windows PC or a Linux host, including the PC that runs the Niagara station. It pulls each edge's `export.zip` over HTTPS, or accepts an authenticated push, and merges the Turtle into one 223P dataset. It does not connect to controllers. Default port **8780**. Quick start, including the firewall rule: [central/README.md](central/README.md).
 
+Live Turtle from the bench, exported by each Pi on `main` and merged by the collector: [Worker Pi 1, BACnet](central/examples/live-bench/worker-pi-1-bacnet.ttl), [Worker Pi 2, Niagara](central/examples/live-bench/worker-pi-2-niagara.ttl), and [unified](central/examples/live-bench/unified.ttl). Device names are generic.
+
 ## Further reading
 
 - [docs/architecture/](docs/architecture/README.md) — bench, campus, and collector diagrams
@@ -70,7 +72,7 @@ Details, including which routes are actually served on each Pi: [examples/edge-m
 - [examples/edge-microdot/docs/modbus.md](examples/edge-microdot/docs/modbus.md) — optional Modbus TCP, read-only
 - [docs/parity-with-open-fdd-nf.md](docs/parity-with-open-fdd-nf.md) — DuckDB tables next to the Open-FDD schema
 
-Open-FDD 5.0.22 is not tagged yet. The edge does not vendor `roles/openfdd-roles.json` or the rules bundle until that tag exists and the sha256 is pinned.
+The edge pins Open-FDD 5.0.22. Roles and the rules bundle are vendored with sha256 in [examples/edge-microdot/vendor/open-fdd/PIN.json](examples/edge-microdot/vendor/open-fdd/PIN.json).
 
 ## License
 
