@@ -17,4 +17,6 @@ Read-only examples that call a running **edge-microdot** instance. They are teac
 | `demo_fault_export.py` | `GET /api/results` and prints fault rows from the edge DuckDB rules. |
 | `demo_ttl_pull.py` | `GET /api/export.zip`, lists archive members, summarizes `model.ttl`. |
 
+`demo_sparql_query.py --base-url http://<collector>:8780/api` queries the collector's union and named graphs when `sparql: true`. Set `EDGE_TOKEN` to the collector token.
+
 None of these scripts issue BACnet writes.
