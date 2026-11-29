@@ -15,6 +15,8 @@ from typing import Any, NamedTuple, Sequence
 
 from edge_microdot.cache import HotCache, _split_value
 from edge_microdot.models import PointSample, PointTarget, utc_now_iso
+from edge_microdot.openfdd_roles import CORE_VERSION, legacy_to_role, migrate_saved, percent_roles, resolve_role, wire_unit
+from edge_microdot.openfdd_roles import roles_by_name
 from edge_microdot.role_terms import input_term_from_target
 from edge_microdot.units_si import normalize_si_unit, to_si
 
@@ -246,9 +248,132 @@ class HistoryStore:
         self.conn.execute("SET autoload_known_extensions = false")
         self._ensure_schema()
         self._reload_last_snapshot_locked()
+        self._migrate_history_roles_units()
+
+    def _helpers_sql(self) -> Path:
+        return Path(__file__).resolve().parents[1] / "sql" / "fdd" / "duckdb_helpers.sql"
+
+    def _exec_helpers(self) -> None:
+        path = self._helpers_sql()
+        if not path.is_file():
+            return
+        lines = [ln for ln in path.read_text(encoding="utf-8").splitlines() if not ln.strip().startswith("--")]
+        for chunk in "\n".join(lines).split(";"):
+            stmt = chunk.strip()
+            if stmt.upper().startswith("CREATE") and "SCHEMA" not in stmt.upper():
+                self.conn.execute(stmt)
+
+    def _meta_version(self) -> int:
+        row = self.conn.execute(
+            "SELECT value FROM fdd.store_meta WHERE key = 'core_version'"
+        ).fetchone()
+        if not row or row[0] is None:
+            return 0
+        try:
+            return int(row[0])
+        except (TypeError, ValueError):
+            return 0
+
+    def _set_meta_version(self, version: int) -> None:
+        self.conn.execute(
+            """
+            INSERT INTO fdd.store_meta (key, value) VALUES ('core_version', ?)
+            ON CONFLICT (key) DO UPDATE SET value = excluded.value
+            """,
+            [str(version)],
+        )
+
+    _LEGACY_UNIT_WIRE = {
+        "degc": ("DEG_C", 1.0, 0.0),
+        "°c": ("DEG_C", 1.0, 0.0),
+        "c": ("DEG_C", 1.0, 0.0),
+        "m3/s": ("L-PER-SEC", 1000.0, 0.0),
+        "m3-per-sec": ("L-PER-SEC", 1000.0, 0.0),
+        "w": ("KiloW", 0.001, 0.0),
+        "j": ("KiloW-HR", 2.7777777777777776e-07, 0.0),
+        "pa": ("PA", 1.0, 0.0),
+        "%": ("PERCENT", 1.0, 0.0),
+        "k": ("DEG_C", 1.0, -273.15),
+        "%rh": ("PERCENT_RH", 1.0, 0.0),
+        "ppm": ("PPM", 1.0, 0.0),
+        "hz": ("HZ", 1.0, 0.0),
+    }
+
+    def _migrate_history_roles_units(self) -> None:
+        version = self._meta_version()
+        if version >= CORE_VERSION:
+            return
+        legacy = legacy_to_role()
+        percent = percent_roles()
+        rows = self.conn.execute(
+            "SELECT site_id, point_key, role, unit, si_scale, attrs FROM fdd.point"
+        ).fetchall()
+        point_dicts = [
+            {
+                "site_id": r[0],
+                "point_key": r[1],
+                "role": r[2],
+                "unit": r[3],
+                "si_scale": r[4],
+                "attrs": r[5],
+            }
+            for r in rows
+        ]
+        migrated_points, _, new_ver, _ = migrate_saved(point_dicts, [], version)
+        for point in migrated_points:
+            site_id = point["site_id"]
+            point_key = point["point_key"]
+            role = str(point.get("role") or "")
+            if role and role not in roles_by_name():
+                mapped = legacy.get(role) or resolve_role(role)
+                if mapped in roles_by_name():
+                    role = mapped
+            raw_unit = str(point.get("unit") or "").strip()
+            key = raw_unit.casefold().replace(" ", "")
+            mult, off = 1.0, 0.0
+            if key in self._LEGACY_UNIT_WIRE:
+                legacy_unit, mult, off = self._LEGACY_UNIT_WIRE[key]
+            else:
+                legacy_unit = raw_unit
+            if role in roles_by_name():
+                wu = wire_unit(roles_by_name()[role])
+                new_unit = wu if wu else legacy_unit
+            else:
+                new_unit = legacy_unit
+            si_scale = point.get("si_scale", 1)
+            if role in percent and isinstance(si_scale, (int, float)):
+                if abs(float(si_scale) - 100.0) < 1e-9:
+                    mult *= 100.0
+            self.conn.execute(
+                """
+                UPDATE fdd.point
+                SET role = ?, unit = ?, si_scale = 1
+                WHERE site_id = ? AND point_key = ?
+                """,
+                [role, new_unit or None, site_id, point_key],
+            )
+            if mult != 1.0 or off != 0.0:
+                self.conn.execute(
+                    """
+                    UPDATE fdd.sample_store
+                    SET value = value * ? + ?
+                    WHERE site_id = ? AND point_key = ? AND value IS NOT NULL
+                    """,
+                    [mult, off, site_id, point_key],
+                )
+        self._set_meta_version(CORE_VERSION)
 
     def _ensure_schema(self) -> None:
         self.conn.execute("CREATE SCHEMA IF NOT EXISTS fdd")
+        self._exec_helpers()
+        self.conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS fdd.store_meta (
+              key   TEXT PRIMARY KEY,
+              value TEXT NOT NULL
+            )
+            """
+        )
         self.conn.execute("CREATE SEQUENCE IF NOT EXISTS fdd.rule_result_id_seq")
         self.conn.execute(
             """
@@ -686,26 +811,33 @@ class HistoryStore:
                             WHEN unit_key = 'psi' THEN value_num * 6894.757293
                             WHEN unit_key = 'kpa' THEN value_num * 1000.0
                             WHEN unit_key IN ('cfm', 'ft3/min', 'ft3-per-min')
-                                THEN value_num * 0.00047194745
-                            WHEN unit_key = 'gpm' THEN value_num * 6.30901964e-5
-                            WHEN unit_key = 'kw' THEN value_num * 1000.0
-                            WHEN unit_key = 'kwh' THEN value_num * 3600000.0
+                                THEN value_num * 0.4719474432
+                            WHEN unit_key = 'gpm' THEN value_num * 0.0630901964
+                            WHEN unit_key IN ('m3/s', 'm3-per-sec', 'm3s') THEN value_num * 1000.0
+                            WHEN unit_key = 'kw' THEN value_num
+                            WHEN unit_key = 'w' THEN value_num * 0.001
+                            WHEN unit_key IN ('kwh', 'wh') THEN value_num
+                            WHEN unit_key = 'j' THEN value_num * 2.7777777777777776e-07
+                            WHEN unit_key IN ('k', 'degk') THEN value_num - 273.15
                             ELSE value_num
                         END AS value,
                         CASE
                             WHEN unit_key IN ('f', 'degf', 'degreef', 'fahrenheit',
                                               'c', 'cel', 'degc', 'degreec', 'degreecelsius')
-                                THEN 'degC'
-                            WHEN unit_key IN ('k', 'degk') THEN 'K'
-                            WHEN unit_key IN ('inh2o', 'inwc', 'psi', 'kpa', 'pa') THEN 'Pa'
-                            WHEN unit_key IN ('cfm', 'ft3/min', 'ft3-per-min', 'gpm',
-                                              'm3/s', 'm3-per-sec') THEN 'm3/s'
-                            WHEN unit_key IN ('kw', 'w') THEN 'W'
-                            WHEN unit_key = 'kwh' THEN 'J'
-                            WHEN unit_key = 'hz' THEN 'Hz'
-                            WHEN unit_key IN ('%', 'percent') THEN '%'
-                            WHEN unit_key IN ('%rh', 'percentrh') THEN '%RH'
-                            WHEN unit_key = 'ppm' THEN 'ppm'
+                                THEN 'DEG_C'
+                            WHEN unit_key IN ('k', 'degk') THEN 'DEG_C'
+                            WHEN unit_key IN ('inh2o', 'inwc', 'psi', 'kpa', 'pa') THEN 'PA'
+                            WHEN unit_key IN ('cfm', 'ft3/min', 'ft3-per-min')
+                                THEN 'L-PER-SEC'
+                            WHEN unit_key IN ('gpm', 'm3/s', 'm3-per-sec', 'm3s') THEN 'L-PER-SEC'
+                            WHEN unit_key = 'kw' THEN 'KiloW'
+                            WHEN unit_key = 'w' THEN 'KiloW'
+                            WHEN unit_key IN ('kwh', 'wh') THEN 'KiloW-HR'
+                            WHEN unit_key = 'j' THEN 'KiloW-HR'
+                            WHEN unit_key = 'hz' THEN 'HZ'
+                            WHEN unit_key IN ('%', 'percent') THEN 'PERCENT'
+                            WHEN unit_key IN ('%rh', 'percentrh') THEN 'PERCENT_RH'
+                            WHEN unit_key = 'ppm' THEN 'PPM'
                             ELSE units
                         END AS si_unit
                     FROM _legacy_tel
@@ -863,7 +995,7 @@ class HistoryStore:
                     unit=normalize_si_unit(t.units or ""),
                     source_unit=t.units or "",
                     attrs=attrs,
-                    role_source="223p_snake_case" if input_term_from_target(t) else None,
+                    role_source="openfdd-roles" if input_term_from_target(t) else None,
                     haystack_id=None,
                 )
                 n += 1

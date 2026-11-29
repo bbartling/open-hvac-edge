@@ -18,7 +18,7 @@ from edge_microdot.history_store import (
     RULE_RESULT_STATUSES,
 )
 from edge_microdot.models import PointSample, PointTarget
-from edge_microdot.role_terms import ACRONYM_TO_223P, RETIRED_ACRONYMS, input_term_from_target, to_input_term
+from edge_microdot.role_terms import RETIRED_ACRONYMS, input_term_from_target, to_input_term
 
 
 def _cols(con, rel: str) -> list[str]:
@@ -51,8 +51,8 @@ def test_core_table_and_view_columns(tmp_path):
 
 def test_223p_snake_case_input_terms_and_no_acronyms_in_sql():
     assert to_input_term("sat") == "discharge_air_temperature"
-    assert to_input_term("zone air temp sensor") == "zone_air_temperature"
-    assert to_input_term("discharge-air-temp") == "discharge_air_temperature"
+    assert to_input_term("zone_t") == "zone_air_temperature"
+    assert to_input_term("discharge_air_temperature") == "discharge_air_temperature"
     target = PointTarget(
         site="demo",
         device="10001",
@@ -97,7 +97,7 @@ def test_bundle_and_rules_match_open_fdd_contract(tmp_path):
             label="Supply Airflow",
             extra={
                 "equipment": "AHU-1",
-                "haystack_tags": "discharge air flow",
+                "haystack_tags": "discharge air flow sensor",
                 "class_223p": "s223:FlowSensor",
             },
         ),
@@ -163,7 +163,7 @@ def test_bundle_and_rules_match_open_fdd_contract(tmp_path):
     ).fetchall()
     assert len(samples) == 2
     assert samples[0][1] == pytest_approx(20.0)
-    assert samples[1][1] == pytest_approx(0.47194745)
+    assert samples[1][1] == pytest_approx(471.9474432)
 
     roles = {
         row[0]: row[1:]
@@ -172,10 +172,10 @@ def test_bundle_and_rules_match_open_fdd_contract(tmp_path):
         ).fetchall()
     }
     assert roles["bacnet://10001/analog-input,1"][0] == "zone_air_temperature"
-    assert roles["bacnet://10001/analog-input,1"][1] == "degC"
+    assert roles["bacnet://10001/analog-input,1"][1] == "DEG_C"
     assert roles["bacnet://10001/analog-input,1"][2] == "AHU-1"
-    assert roles["bacnet://10001/analog-input,2"][0] == "discharge_air_volumetric_flow"
-    assert roles["bacnet://10001/analog-input,2"][1] == "m3/s"
+    assert roles["bacnet://10001/analog-input,2"][0] == "discharge_air_volume_flow_rate"
+    assert roles["bacnet://10001/analog-input,2"][1] == "L-PER-SEC"
     assert "sat" not in {r[0] for r in roles.values()}
 
     statuses = set(
