@@ -347,3 +347,35 @@ def test_zip_model_rejects_traversal_and_expansion():
         archive.writestr("model.ttl", b"x" * 80)
     with pytest.raises(FetchError, match="max_upload_bytes"):
         _zip_model(huge.getvalue(), 10)
+
+
+def test_sparql_select_returns_named_graph_bindings(tmp_path: Path):
+    cfg = load_config(_config(tmp_path, "http://127.0.0.1:9"))
+    cfg.sparql = True
+    collector = Collector(cfg, {"CENTRAL_TOKEN": TOKEN, "EDGE_PI_BACNET_TOKEN": EDGE_TOKEN})
+    server = _start(collector)
+    try:
+        status, _headers, _body = _request(
+            server, "POST", "/api/edges/bench/pi-bacnet/export", EDGE_TOKEN, TTL, {"Content-Type": "text/turtle"}
+        )
+        assert status == 201
+        query = (
+            b"PREFIX ref: <https://brickschema.org/schema/Brick/ref#> "
+            b"PREFIX bacnet: <http://data.ashrae.org/bacnet/2020#> "
+            b"SELECT ?g ?uri ?unit WHERE { GRAPH ?g { ?r ref:BACnetURI ?uri "
+            b"OPTIONAL { ?r bacnet:units ?unit } } }"
+        )
+        status, _headers, body = _request(server, "POST", "/api/sparql", TOKEN, query)
+        assert status == 200
+        payload = json.loads(body)
+        assert payload["head"]["vars"] == ["g", "uri", "unit"]
+        assert payload["results"]["bindings"] == [
+            {"g": "urn:central:graph:bench:pi-bacnet", "uri": "bacnet://5007/analog-input,1"}
+        ]
+        status, _headers, body = _request(
+            server, "POST", "/api/sparql", TOKEN, b"ASK { ?s ?p ?o }"
+        )
+        assert status == 200
+        assert json.loads(body)["boolean"] is True
+    finally:
+        server.shutdown()

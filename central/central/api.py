@@ -246,7 +246,7 @@ def _sparql_json(result) -> dict:
         names = [str(var) for var in (result.vars or [])]
         rows = []
         for binding in result:
-            rows.append({str(key): str(value) for key, value in binding.items()})
+            rows.append({str(key): str(value) for key, value in binding.asdict().items()})
         return {"head": {"vars": names}, "results": {"bindings": rows}}
     return {"head": {}, "boolean": True}
 
