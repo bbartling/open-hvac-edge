@@ -1,6 +1,6 @@
 // Synthetic fixture data for the contract mock: one site, two AHUs, three VAVs, three days of 5-minute samples,
 // four rules and their daily results (FAULT, PASS, METRIC and NOT_ASSESSED). Deterministic: same data every run.
-// All names are synthetic. Values are SI.
+// All names are synthetic. Values use QUDT wire units from roles/openfdd-roles.json (Open-FDD 5.0.22).
 
 export const START_MS = Date.parse("2026-01-05T00:00:00Z");
 export const DAYS = 3;
@@ -26,30 +26,30 @@ export const EQUIPMENT = [
 ];
 
 const AHU_INPUTS = [
-  ["outside_air_temperature", "°C", "number"],
-  ["mixed_air_temperature", "°C", "number"],
-  ["discharge_air_temperature", "°C", "number"],
-  ["duct_static_pressure", "Pa", "number"],
-  ["duct_static_pressure_setpoint", "Pa", "number"],
-  ["supply_fan_command", "%", "number"],
-  ["supply_fan_run_status", "", "boolean"],
-  ["outside_air_damper_position", "%", "number"],
-  ["cooling_valve_position", "%", "number"],
+  ["outdoor_air_intake_temperature", "DEG_C", "number"],
+  ["mixed_air_temperature", "DEG_C", "number"],
+  ["discharge_air_temperature", "DEG_C", "number"],
+  ["discharge_air_static_pressure", "PA", "number"],
+  ["discharge_air_static_pressure_setpoint", "PA", "number"],
+  ["supply_fan_command", null, "boolean"],
+  ["supply_fan_operating_status", null, "boolean"],
+  ["outdoor_air_intake_damper_position_command", "PERCENT", "number"],
+  ["cooling_valve_position_command", "PERCENT", "number"],
 ];
 
-// Point definitions; `series` turns a sample time into an SI value.
+// Point definitions; `series` turns a sample time into a wire-unit value.
 const defs = [];
 for (const eq of EQUIPMENT) {
   if (eq.kind === "ahu") {
     for (const [input, unit, valueType] of AHU_INPUTS) {
-      if (eq.id === "ahu-2" && input === "cooling_valve_position") continue; // unbound: FC8 is NOT_ASSESSED on ahu-2
+      if (eq.id === "ahu-2" && input === "cooling_valve_position_command") continue; // unbound: FC8 is NOT_ASSESSED on ahu-2
       defs.push({ id: `${eq.id}.${input}`, name: `${eq.name} ${input}`, equipment_id: eq.id, input, unit, value_type: valueType });
     }
     if (eq.id === "ahu-1") {
-      defs.push({ id: "ahu-1.filter_pressure_drop", name: "AHU-1 filter pressure drop", equipment_id: "ahu-1", input: null, unit: "Pa", value_type: "number" });
+      defs.push({ id: "ahu-1.filter_air_pressure_delta", name: "AHU-1 filter pressure delta", equipment_id: "ahu-1", input: "filter_air_pressure_delta", unit: "PA", value_type: "number" });
     }
   } else {
-    defs.push({ id: `${eq.id}.zone_air_temperature`, name: `${eq.name} zone_air_temperature`, equipment_id: eq.id, input: "zone_air_temperature", unit: "°C", value_type: "number" });
+    defs.push({ id: `${eq.id}.zone_air_temperature`, name: `${eq.name} zone_air_temperature`, equipment_id: eq.id, input: "zone_air_temperature", unit: "DEG_C", value_type: "number" });
   }
 }
 
@@ -69,20 +69,21 @@ function value(def, seed, t, i) {
   const occ = occupied(t);
   const hour = (t % 86_400_000) / 3_600_000;
   const oat = 4 + 6 * Math.sin(((hour - 9) / 24) * 2 * Math.PI);
-  // ahu-1, first day 13:00-14:30: the fan is at 100 % and duct static cannot reach setpoint (the FC1 fault).
+  // ahu-1, first day 13:00-14:30: fan on and duct static cannot reach setpoint (the FC1 fault).
   const fc1 = def.equipment_id === "ahu-1" && t >= START_MS + 13 * 3_600_000 && t < START_MS + 14.5 * 3_600_000;
   switch (def.input) {
-    case "outside_air_temperature": return oat + 0.3 * noise(seed, i);
+    case "outdoor_air_intake_temperature": return oat + 0.3 * noise(seed, i);
     case "mixed_air_temperature": return (occ ? 0.3 * oat + 0.7 * 21 : 20) + 0.2 * noise(seed, i);
     case "discharge_air_temperature": return (occ ? 13 : 18) + 0.3 * noise(seed, i);
-    case "duct_static_pressure": return occ ? (fc1 ? 150 : 250) + 8 * noise(seed, i) : 0;
-    case "duct_static_pressure_setpoint": return occ ? 250 : 0;
-    case "supply_fan_command": return occ ? (fc1 ? 100 : 70 + 10 * noise(seed, i)) : 0;
-    case "supply_fan_run_status": return occ ? 1 : 0;
-    case "outside_air_damper_position": return occ ? 30 + 5 * noise(seed, i) : 0;
-    case "cooling_valve_position": return occ ? Math.max(0, 20 + 10 * noise(seed, i)) : 0;
+    case "discharge_air_static_pressure": return occ ? (fc1 ? 150 : 250) + 8 * noise(seed, i) : 0;
+    case "discharge_air_static_pressure_setpoint": return occ ? 250 : 0;
+    case "supply_fan_command": return occ ? 1 : 0;
+    case "supply_fan_operating_status": return occ ? 1 : 0;
+    case "outdoor_air_intake_damper_position_command": return occ ? 30 + 5 * noise(seed, i) : 0;
+    case "cooling_valve_position_command": return occ ? Math.max(0, 20 + 10 * noise(seed, i)) : 0;
     case "zone_air_temperature": return (occ ? 22 : 19) + 0.5 * noise(seed, i);
-    default: return 120 + 5 * noise(seed, i); // the unbound filter pressure drop, Pa
+    case "filter_air_pressure_delta": return 120 + 5 * noise(seed, i);
+    default: return 120 + 5 * noise(seed, i);
   }
 }
 
@@ -108,32 +109,32 @@ export const POINTS = defs.map((def, seed) => {
 export const RULES = [
   {
     rule_id: "AVG-ZONE-TEMP", title: "Average zone air temperature", kind: "metric", equipment_kinds: [],
-    inputs: [{ name: "zone_air_temperature", required: true, unit: "°C" }],
+    inputs: [{ name: "zone_air_temperature", required: true, unit: "DEG_C" }],
     confirm_min: null, confirm_min_default: null,
   },
   {
     rule_id: "FAN-RUNTIME-HOURS", title: "Supply fan running hours", kind: "metric", equipment_kinds: [],
-    inputs: [{ name: "supply_fan_command", required: true, unit: "%" }],
+    inputs: [{ name: "supply_fan_command", required: true, unit: null }],
     confirm_min: null, confirm_min_default: null,
   },
   {
     rule_id: "FC1", title: "Duct static pressure below setpoint at full fan", kind: "fault", equipment_kinds: ["ahu"],
     inputs: [
-      { name: "duct_static_pressure", required: true, unit: "Pa" },
-      { name: "duct_static_pressure_setpoint", required: true, unit: "Pa" },
-      { name: "supply_fan_command", required: true, unit: "%" },
-      { name: "supply_fan_run_status", required: false, unit: "" },
+      { name: "discharge_air_static_pressure", required: true, unit: "PA" },
+      { name: "discharge_air_static_pressure_setpoint", required: true, unit: "PA" },
+      { name: "supply_fan_command", required: true, unit: null },
+      { name: "supply_fan_operating_status", required: false, unit: null },
     ],
     confirm_min: 15, confirm_min_default: 15,
   },
   {
     rule_id: "FC8", title: "Discharge air vs mixed air while economizing", kind: "fault", equipment_kinds: ["ahu"],
     inputs: [
-      { name: "discharge_air_temperature", required: true, unit: "°C" },
-      { name: "mixed_air_temperature", required: true, unit: "°C" },
-      { name: "outside_air_damper_position", required: true, unit: "%" },
-      { name: "cooling_valve_position", required: true, unit: "%" },
-      { name: "supply_fan_run_status", required: false, unit: "" },
+      { name: "discharge_air_temperature", required: true, unit: "DEG_C" },
+      { name: "mixed_air_temperature", required: true, unit: "DEG_C" },
+      { name: "outdoor_air_intake_damper_position_command", required: true, unit: "PERCENT" },
+      { name: "cooling_valve_position_command", required: true, unit: "PERCENT" },
+      { name: "supply_fan_operating_status", required: false, unit: null },
     ],
     confirm_min: 15, confirm_min_default: 15,
   },
@@ -156,15 +157,15 @@ for (let day = 0; day < DAYS; day++) {
   RESULTS.push(result("ahu-1", "FC1", day, assessed(day === 0 ? 1.5 : 0)));
   RESULTS.push(result("ahu-2", "FC1", day, assessed(0)));
   RESULTS.push(result("ahu-1", "FC8", day, assessed(0)));
-  RESULTS.push(result("ahu-2", "FC8", day, notAssessed("unbound_input:cooling_valve_position")));
+  RESULTS.push(result("ahu-2", "FC8", day, notAssessed("unbound_input:cooling_valve_position_command")));
   for (const ahu of ["ahu-1", "ahu-2"]) {
-    RESULTS.push(result(ahu, "FAN-RUNTIME-HOURS", day, { status: "METRIC", metrics: { runtime_hours: { value: 12, unit: "h" } } }));
+    RESULTS.push(result(ahu, "FAN-RUNTIME-HOURS", day, { status: "METRIC", metrics: { runtime_hours: { value: 12, unit: "HR" } } }));
   }
   for (const vav of ["vav-1-01", "vav-1-02", "vav-2-01"]) {
     const stale = vav === "vav-2-01" && day === DAYS - 1;
     RESULTS.push(result(vav, "AVG-ZONE-TEMP", day, stale
       ? notAssessed("stale_data")
-      : { status: "METRIC", metrics: { mean_zone_air_temperature: { value: 20.5, unit: "°C" } } }));
+      : { status: "METRIC", metrics: { mean_zone_air_temperature: { value: 20.5, unit: "DEG_C" } } }));
   }
 }
 RESULTS.sort((a, b) => a.window_start - b.window_start || a.equipment_id.localeCompare(b.equipment_id) || a.rule_id.localeCompare(b.rule_id));

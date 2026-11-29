@@ -22,25 +22,6 @@ ACCESS_TTL = 900
 REFRESH_TTL = 60 * 60 * 12
 _NAME = re.compile(INPUT_NAME)
 
-# Stored SI symbols from units_si.py, spelled as the OpenAPI SiUnit enum.
-_WIRE_UNIT = {
-    "degC": ("°C", 1.0),
-    "°C": ("°C", 1.0),
-    "Δ°C": ("Δ°C", 1.0),
-    "Δ°C/h": ("Δ°C/h", 1.0),
-    "Pa": ("Pa", 1.0),
-    "L/s": ("L/s", 1.0),
-    "m3/s": ("L/s", 1000.0),
-    "kW": ("kW", 1.0),
-    "W": ("kW", 0.001),
-    "kWh": ("kWh", 1.0),
-    "J": ("kWh", 1.0 / 3_600_000.0),
-    "%": ("%", 1.0),
-    "ppm": ("ppm", 1.0),
-    "h": ("h", 1.0),
-    "": ("", 1.0),
-}
-
 _STATUS = {
     "PASS": "PASS",
     "FAULT": "FAULT",
@@ -92,11 +73,12 @@ def _bound_roles(history) -> set[str]:
     return {str(row[0]) for row in rows}
 
 
-def _wire(unit: str | None, value: float | None) -> tuple[str, float | None]:
-    symbol, scale = _WIRE_UNIT.get((unit or "").strip(), ("", 1.0))
+def _wire(unit: str | None, value: float | None) -> tuple[str | None, float | None]:
+    raw = (unit or "").strip()
+    symbol = raw if raw else None
     if value is None:
         return symbol, None
-    return symbol, float(value) * scale
+    return symbol, float(value)
 
 
 def _stamp(value: Any) -> str | None:

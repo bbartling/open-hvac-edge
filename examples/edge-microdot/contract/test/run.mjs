@@ -292,7 +292,7 @@ test("points: SI unit, 223P input names, freshness, equipment filter", async () 
   const equipment = new Set((await all("/api/equipment", { token: viewerToken })).map((e) => e.id));
   for (const p of points) {
     assert.ok(equipment.has(p.equipment_id), `${p.id}: equipment ${p.equipment_id} exists`);
-    if (p.value_type === "boolean") assert.equal(p.unit, "", `${p.id}: boolean points are dimensionless`);
+    if (p.value_type === "boolean") assert.equal(p.unit, null, `${p.id}: boolean points have null unit`);
     if (p.last_sample_time === null) assert.equal(p.last_value, null, `${p.id}: no value without a sample`);
   }
   const eq = points[0].equipment_id;

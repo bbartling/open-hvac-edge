@@ -22,20 +22,20 @@ def _now_iso() -> str:
 
 def test_si_unit_conversion():
     c, u = to_si(68.0, "°F")
-    assert u == "degC"
+    assert u == "DEG_C"
     assert c == pytest.approx(20.0)
 
     pa, pu = to_si(1.0, "in_h2o")
-    assert pu == "Pa"
+    assert pu == "PA"
     assert pa == pytest.approx(249.08891)
 
     flow, fu = to_si(1000.0, "cfm")
-    assert fu == "m3/s"
-    assert flow == pytest.approx(0.47194745)
+    assert fu == "L-PER-SEC"
+    assert flow == pytest.approx(471.9474432)
 
     w, wu = to_si(2.5, "kW")
-    assert wu == "W"
-    assert w == pytest.approx(2500.0)
+    assert wu == "KiloW"
+    assert w == pytest.approx(2.5)
 
 
 def test_in_memory_snapshot_reload_and_rotation(tmp_path):
@@ -173,15 +173,15 @@ def test_export_bundle_parquet_schemas_and_sql_rules(tmp_path):
     samples = con.execute(f"SELECT point_key, value FROM read_parquet('{tmp_path / 'input_sample.parquet'}') WHERE ts > TIMESTAMPTZ '2020-01-01' ORDER BY point_key").fetchall()
     assert len(samples) == 2
     assert samples[0][1] == pytest.approx(20.0)
-    assert samples[1][1] == pytest.approx(0.47194745)
+    assert samples[1][1] == pytest.approx(471.9474432)
 
     pts = con.execute(f"SELECT point_key, equipment_id, role, unit FROM read_parquet('{tmp_path / 'point.parquet'}') ORDER BY point_key").fetchall()
     assert pts[0][0] == "bacnet://10001/analog-input,1"
     assert pts[0][1] == "AHU-1"
     assert pts[0][2] == "zone_air_temperature"
-    assert pts[0][3] == "degC"
-    assert pts[1][2] == "discharge_air_volumetric_flow"
-    assert pts[1][3] == "m3/s"
+    assert pts[0][3] == "DEG_C"
+    assert pts[1][2] == "discharge_air_volume_flow_rate"
+    assert pts[1][3] == "L-PER-SEC"
 
     # Verify sql/fdd/rules/*.sql run unchanged against the Open-FDD views
     con.execute("CREATE SCHEMA IF NOT EXISTS fdd")
@@ -317,7 +317,7 @@ def test_legacy_telemetry_snapshot_bulk_reload(tmp_path):
     rows = store.query_history(limit=5)
     assert rows
     # 68 F -> ~20 C
-    assert rows[0]["units"] == "degC"
+    assert rows[0]["units"] == "DEG_C"
     assert rows[0]["value_num"] == pytest.approx(20.0, abs=0.1)
     assert elapsed < 8.0, f"legacy reload too slow ({elapsed:.2f}s); still row-by-row?"
     store.close()

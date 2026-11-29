@@ -35,9 +35,14 @@ def main() -> None:
             site="demo",
             device="1",
             object_id="analog-input,1",
-            units="degC",
-            label="outside_air_temperature",
-            extra={"role": "outside_air_temperature", "equipment": "ahu-1"},
+            units="°C",
+            label="Outdoor air temp",
+            extra={
+                "equipment": "ahu-1",
+                "equip_markers": "ahu",
+                "haystack_tags": "outside air temp sensor",
+                "class_223p": "outside-air-temp-sensor",
+            },
         )
     ]
     history = HistoryStore(Path("/tmp/edge-contract.duckdb"))

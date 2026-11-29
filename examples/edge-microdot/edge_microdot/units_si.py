@@ -1,114 +1,91 @@
-"""SI unit normalization and conversion for edge telemetry & Parquet export."""
+"""QUDT wire units for edge telemetry using ingest_conversions from openfdd-roles.json."""
 from __future__ import annotations
 
+import re
+from functools import lru_cache
 from typing import Tuple
 
-try:
-    from bask_223p.bacnet.units import resolve_qudt_unit as _resolve_qudt_unit
-except Exception:  # pragma: no cover - fallback if bask_223p is not importable
-    _resolve_qudt_unit = None
+from edge_microdot.openfdd_roles import ingest_conversions, load_roles
 
-_EXTRA_QUDT_ALIASES: dict[str, str] = {
-    "c": "DEG_C",
-    "cel": "DEG_C",
-    "degc": "DEG_C",
-    "deg_c": "DEG_C",
-    "°c": "DEG_C",
-    "f": "DEG_F",
-    "degf": "DEG_F",
-    "deg_f": "DEG_F",
-    "°f": "DEG_F",
-    "k": "DEG_K",
-    "degk": "DEG_K",
-    "deg_k": "DEG_K",
-    "pa": "PA",
-    "kpa": "KiloPA",
-    "psi": "PSI",
-    "inh2o": "IN_H2O",
-    "in_h2o": "IN_H2O",
-    "inwc": "IN_H2O",
-    "cfm": "FT3-PER-MIN",
-    "ft3/min": "FT3-PER-MIN",
-    "ft3-per-min": "FT3-PER-MIN",
-    "m3/s": "M3-PER-SEC",
-    "m3-per-sec": "M3-PER-SEC",
-    "gpm": "GAL_US-PER-MIN",
-    "w": "W",
-    "kw": "KiloW",
-    "kwh": "KiloW-HR",
-    "j": "J",
-    "hz": "HZ",
-    "%": "PERCENT",
-    "percent": "PERCENT",
-    "%rh": "PERCENT_RH",
-    "percent_rh": "PERCENT_RH",
-    "ppm": "PPM",
-    "b": "BYTE",
-    "byte": "BYTE",
-    "bytes": "BYTE",
-}
+_NORM = re.compile(r"[^a-zA-Z0-9]+")
 
 
-def _qudt_token(raw_unit: str | None) -> str | None:
-    raw = (raw_unit or "").strip()
-    if not raw:
+@lru_cache(maxsize=1)
+def _conversion_index() -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for row in ingest_conversions():
+        key = _norm_key(row.get("from") or "")
+        if key:
+            out[key] = row
+    for qudt, row in (load_roles().get("units") or {}).items():
+        hs = row.get("haystack")
+        if hs:
+            k = _norm_key(str(hs))
+            if k and k not in out:
+                out[k] = {"from": hs, "to": qudt, "multiplier": 1.0, "offset": 0.0}
+    extras = {
+        "c": ("unit:DEG_C", 1.0, 0.0),
+        "degc": ("unit:DEG_C", 1.0, 0.0),
+        "degreecelsius": ("unit:DEG_C", 1.0, 0.0),
+        "pa": ("unit:PA", 1.0, 0.0),
+        "pascal": ("unit:PA", 1.0, 0.0),
+        "percent": ("unit:PERCENT", 1.0, 0.0),
+        "pct": ("unit:PERCENT", 1.0, 0.0),
+        "kwh": ("unit:KiloW-HR", 1.0, 0.0),
+        "kw": ("unit:KiloW", 1.0, 0.0),
+        "ls": ("unit:L-PER-SEC", 1.0, 0.0),
+        "lps": ("unit:L-PER-SEC", 1.0, 0.0),
+        "m3s": ("unit:L-PER-SEC", 1000.0, 0.0),
+        "m3persec": ("unit:L-PER-SEC", 1000.0, 0.0),
+        "inh2o": ("unit:PA", 249.0889, 0.0),
+        "in_h2o": ("unit:PA", 249.0889, 0.0),
+        "inwc": ("unit:PA", 249.0889, 0.0),
+        "rh": ("unit:PERCENT_RH", 1.0, 0.0),
+        "percentrh": ("unit:PERCENT_RH", 1.0, 0.0),
+        "hz": ("unit:HZ", 1.0, 0.0),
+        "byte": ("unit:BYTE", 1.0, 0.0),
+        "bytes": ("unit:BYTE", 1.0, 0.0),
+    }
+    for key, (qudt, mult, off) in extras.items():
+        if key not in out:
+            out[key] = {"from": key, "to": qudt, "multiplier": mult, "offset": off}
+    return out
+
+
+def _norm_key(raw: str) -> str:
+    return _NORM.sub("", raw.casefold())
+
+
+def _wire_token(qudt: str | None) -> str:
+    if not qudt:
+        return ""
+    text = str(qudt).strip()
+    if ":" in text:
+        text = text.split(":", 1)[1]
+    return text
+
+
+def _lookup(raw_unit: str | None) -> dict | None:
+    key = _norm_key(raw_unit or "")
+    if not key:
         return None
-    if _resolve_qudt_unit is not None:
-        hit = _resolve_qudt_unit(raw)
-        if hit:
-            return hit
-    low = raw.casefold().replace(" ", "")
-    if low in _EXTRA_QUDT_ALIASES:
-        return _EXTRA_QUDT_ALIASES[low]
-    return None
+    return _conversion_index().get(key)
 
 
 def to_si(value: float | None, raw_unit: str | None) -> Tuple[float | None, str]:
-    """Convert a numeric value and engineering unit into SI units.
-
-    Returns ``(converted_value, si_unit_symbol)``. Unknown units pass through
-    unchanged so callers never lose information.
-    """
-    token = _qudt_token(raw_unit)
-    if token == "DEG_F":
-        return (((value - 32.0) * 5.0 / 9.0) if value is not None else None), "degC"
-    if token == "DEG_C":
-        return value, "degC"
-    if token == "DEG_K":
-        return value, "K"
-    if token == "IN_H2O":
-        return ((value * 249.08891) if value is not None else None), "Pa"
-    if token == "PSI":
-        return ((value * 6894.757293) if value is not None else None), "Pa"
-    if token == "KiloPA":
-        return ((value * 1000.0) if value is not None else None), "Pa"
-    if token == "PA":
-        return value, "Pa"
-    if token == "FT3-PER-MIN":
-        return ((value * 0.00047194745) if value is not None else None), "m3/s"
-    if token == "GAL_US-PER-MIN":
-        return ((value * 6.30901964e-5) if value is not None else None), "m3/s"
-    if token == "M3-PER-SEC":
-        return value, "m3/s"
-    if token == "KiloW":
-        return ((value * 1000.0) if value is not None else None), "W"
-    if token == "W":
-        return value, "W"
-    if token == "KiloW-HR":
-        return ((value * 3_600_000.0) if value is not None else None), "J"
-    if token == "HZ":
-        return value, "Hz"
-    if token == "PERCENT":
-        return value, "%"
-    if token == "PERCENT_RH":
-        return value, "%RH"
-    if token == "PPM":
-        return value, "ppm"
-    if token == "BYTE":
-        return value, "B"
-    return value, (raw_unit or "").strip()
+    conv = _lookup(raw_unit)
+    if conv is None:
+        token = _wire_token(raw_unit)
+        if token:
+            return value, token
+        return value, (raw_unit or "").strip()
+    mult = float(conv.get("multiplier", 1.0))
+    off = float(conv.get("offset", 0.0))
+    wire = _wire_token(str(conv.get("to") or ""))
+    if value is None:
+        return None, wire
+    return value * mult + off, wire
 
 
 def normalize_si_unit(raw_unit: str | None) -> str:
-    """Return the SI unit string for a raw engineering unit."""
     return to_si(None, raw_unit)[1]

@@ -1,27 +1,18 @@
-"""223P snake_case names from the Open-FDD UI contract (issue #1770).
-
-Units are the OpenAPI ``SiUnit`` spellings. A parity test reads
-``contract/open-fdd-ui-api.yaml`` and fails if this table drifts from that file.
-"""
+"""Rule-input roles and QUDT wire units from the vendored Open-FDD roles file."""
 from __future__ import annotations
 
-# Names are the InputName examples in the UI contract. Units are the SI symbol
-# the wire uses for that quantity kind.
-ROLE_UNITS: dict[str, str] = {
-    "discharge_air_temperature": "°C",
-    "mixed_air_temperature": "°C",
-    "outside_air_temperature": "°C",
-    "return_air_temperature": "°C",
-    "discharge_air_temperature_setpoint": "°C",
-    "zone_air_temperature": "°C",
-    "supply_fan_run_status": "",
-    "supply_fan_command": "",
-    "outside_air_damper_position": "%",
-    "cooling_valve_position": "%",
-    "heating_valve_position": "%",
-    "chilled_water_supply_temperature": "°C",
-    "hot_water_supply_temperature": "°C",
-    "duct_static_pressure": "Pa",
-}
+from edge_microdot.openfdd_roles import roles_by_name, rule_input_names, wire_unit
 
 INPUT_NAME = r"^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+
+
+def _build_role_units() -> dict[str, str]:
+    out: dict[str, str] = {}
+    for name in rule_input_names():
+        row = roles_by_name()[name]
+        unit = wire_unit(row)
+        out[name] = unit if unit is not None else ""
+    return out
+
+
+ROLE_UNITS: dict[str, str] = _build_role_units()
