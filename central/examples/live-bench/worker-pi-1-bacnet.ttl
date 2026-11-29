@@ -1,0 +1,1979 @@
+@prefix bacnet: <http://data.ashrae.org/bacnet/2020#> .
+@prefix bacnet2024: <http://data.ashrae.org/bacnet/2024#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ref: <https://brickschema.org/schema/Brick/ref#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/bench/> a owl:Ontology ;
+    owl:imports <http://data.ashrae.org/standard223/1.0/model/all> .
+
+<https://example.org/bench/equip/device-5007> a s223:Concept,
+        s223:Connectable,
+        s223:Equipment ;
+    s223:actuatedByProperty <https://example.org/bench/point/02902f0f262c86e7a052>,
+        <https://example.org/bench/point/07d0565a81aaf82b5486>,
+        <https://example.org/bench/point/0c5e6ce9ba2bd71b81f4>,
+        <https://example.org/bench/point/0de211486455b6408c26>,
+        <https://example.org/bench/point/1649526de8d439740e0d>,
+        <https://example.org/bench/point/1acfd8ece193d5c1dc42>,
+        <https://example.org/bench/point/2566ecbbdbc336fde853>,
+        <https://example.org/bench/point/2777fa16b7a9e053ada5>,
+        <https://example.org/bench/point/2ac90a8a6a04746701be>,
+        <https://example.org/bench/point/335b5321314741e24aa4>,
+        <https://example.org/bench/point/341d0a9969fbb1be4f5c>,
+        <https://example.org/bench/point/39c6dc12ec9303b298c1>,
+        <https://example.org/bench/point/3c1dd50ad2b3ce595d77>,
+        <https://example.org/bench/point/439c63f31b67be8ff76d>,
+        <https://example.org/bench/point/465f63541344fa694b00>,
+        <https://example.org/bench/point/46eb16f8734a68a69ce9>,
+        <https://example.org/bench/point/4b3fd05af7df379f78e8>,
+        <https://example.org/bench/point/4dd4129a03c865f36869>,
+        <https://example.org/bench/point/529ee02b5f8d70caa22a>,
+        <https://example.org/bench/point/53ccf018009348c81bab>,
+        <https://example.org/bench/point/57a7e488e2eefb7e15cd>,
+        <https://example.org/bench/point/618ae3f3ebf53775e722>,
+        <https://example.org/bench/point/6365926e9f37e568588f>,
+        <https://example.org/bench/point/637688a0dc9a05685f5a>,
+        <https://example.org/bench/point/679511724e8757b64c03>,
+        <https://example.org/bench/point/6f150eb26a50f05b5b9f>,
+        <https://example.org/bench/point/7547aa08e2f842b2f094>,
+        <https://example.org/bench/point/76e21b42ade070857884>,
+        <https://example.org/bench/point/7a66d449ceb38f944071>,
+        <https://example.org/bench/point/8da6a277c5f4df32eae6>,
+        <https://example.org/bench/point/a2cf969fdf88e102a249>,
+        <https://example.org/bench/point/a51211758a4ec6b8c14c>,
+        <https://example.org/bench/point/a74a78c5078be224dee9>,
+        <https://example.org/bench/point/af986af9484b0e67f32e>,
+        <https://example.org/bench/point/b23bfda0bf1695bb53f9>,
+        <https://example.org/bench/point/b722cdd34db42a6996a0>,
+        <https://example.org/bench/point/b9f18a34b8d730283cac>,
+        <https://example.org/bench/point/bc34d829e053c2661e81>,
+        <https://example.org/bench/point/bda4c399a8badaf0d622>,
+        <https://example.org/bench/point/bf450cb0b6192fa5a32c>,
+        <https://example.org/bench/point/bf98a97dd611b0024a44>,
+        <https://example.org/bench/point/c1d1e4261605edb2fdac>,
+        <https://example.org/bench/point/c342287c2b939c01222f>,
+        <https://example.org/bench/point/c7a431986222412ae7eb>,
+        <https://example.org/bench/point/d814fc23f57802101897>,
+        <https://example.org/bench/point/d85cb6a43df1339efa01>,
+        <https://example.org/bench/point/e7ee6dadc37d15550094>,
+        <https://example.org/bench/point/e89c3e5898b359892a90>,
+        <https://example.org/bench/point/f455c0b28e138bf4a0e5>,
+        <https://example.org/bench/point/f71ec5b4e2f6332062ad> ;
+    s223:hasProperty <https://example.org/bench/point/02902f0f262c86e7a052>,
+        <https://example.org/bench/point/07d0565a81aaf82b5486>,
+        <https://example.org/bench/point/0c5e6ce9ba2bd71b81f4>,
+        <https://example.org/bench/point/0de211486455b6408c26>,
+        <https://example.org/bench/point/1649526de8d439740e0d>,
+        <https://example.org/bench/point/16656bc9a77de6ae0225>,
+        <https://example.org/bench/point/1acfd8ece193d5c1dc42>,
+        <https://example.org/bench/point/2566ecbbdbc336fde853>,
+        <https://example.org/bench/point/26f42997fec9f04fa4de>,
+        <https://example.org/bench/point/2777fa16b7a9e053ada5>,
+        <https://example.org/bench/point/2ac90a8a6a04746701be>,
+        <https://example.org/bench/point/335b5321314741e24aa4>,
+        <https://example.org/bench/point/341d0a9969fbb1be4f5c>,
+        <https://example.org/bench/point/39c6dc12ec9303b298c1>,
+        <https://example.org/bench/point/3c1dd50ad2b3ce595d77>,
+        <https://example.org/bench/point/412da77f5d81caa5862a>,
+        <https://example.org/bench/point/439c63f31b67be8ff76d>,
+        <https://example.org/bench/point/465f63541344fa694b00>,
+        <https://example.org/bench/point/46eb16f8734a68a69ce9>,
+        <https://example.org/bench/point/4aee8c8b1e54726bfce9>,
+        <https://example.org/bench/point/4b3fd05af7df379f78e8>,
+        <https://example.org/bench/point/4dd4129a03c865f36869>,
+        <https://example.org/bench/point/529ee02b5f8d70caa22a>,
+        <https://example.org/bench/point/53ccf018009348c81bab>,
+        <https://example.org/bench/point/57a7e488e2eefb7e15cd>,
+        <https://example.org/bench/point/60bdda12feb014f2ecff>,
+        <https://example.org/bench/point/618ae3f3ebf53775e722>,
+        <https://example.org/bench/point/6365926e9f37e568588f>,
+        <https://example.org/bench/point/637688a0dc9a05685f5a>,
+        <https://example.org/bench/point/679511724e8757b64c03>,
+        <https://example.org/bench/point/6f150eb26a50f05b5b9f>,
+        <https://example.org/bench/point/742783048f1b95e482a5>,
+        <https://example.org/bench/point/7547aa08e2f842b2f094>,
+        <https://example.org/bench/point/76e21b42ade070857884>,
+        <https://example.org/bench/point/7a66d449ceb38f944071>,
+        <https://example.org/bench/point/841077682e30157fbde5>,
+        <https://example.org/bench/point/8da6a277c5f4df32eae6>,
+        <https://example.org/bench/point/8dd002f571486dab8cdf>,
+        <https://example.org/bench/point/9673219500c58db7c49f>,
+        <https://example.org/bench/point/9705189d7c46e71f0050>,
+        <https://example.org/bench/point/99c4f21128c1120393e8>,
+        <https://example.org/bench/point/a2cf969fdf88e102a249>,
+        <https://example.org/bench/point/a51211758a4ec6b8c14c>,
+        <https://example.org/bench/point/a637549f50a96fc9e92d>,
+        <https://example.org/bench/point/a74a78c5078be224dee9>,
+        <https://example.org/bench/point/af986af9484b0e67f32e>,
+        <https://example.org/bench/point/b23bfda0bf1695bb53f9>,
+        <https://example.org/bench/point/b722cdd34db42a6996a0>,
+        <https://example.org/bench/point/b9f18a34b8d730283cac>,
+        <https://example.org/bench/point/bc34d829e053c2661e81>,
+        <https://example.org/bench/point/bda4c399a8badaf0d622>,
+        <https://example.org/bench/point/be537cda4df49051de2a>,
+        <https://example.org/bench/point/bf38bb6802c2552bca2d>,
+        <https://example.org/bench/point/bf450cb0b6192fa5a32c>,
+        <https://example.org/bench/point/bf98a97dd611b0024a44>,
+        <https://example.org/bench/point/c1d1e4261605edb2fdac>,
+        <https://example.org/bench/point/c342287c2b939c01222f>,
+        <https://example.org/bench/point/c7a431986222412ae7eb>,
+        <https://example.org/bench/point/d814fc23f57802101897>,
+        <https://example.org/bench/point/d85cb6a43df1339efa01>,
+        <https://example.org/bench/point/e7ee6dadc37d15550094>,
+        <https://example.org/bench/point/e89c3e5898b359892a90>,
+        <https://example.org/bench/point/e99e164ac82233a0ae1e>,
+        <https://example.org/bench/point/f455c0b28e138bf4a0e5>,
+        <https://example.org/bench/point/f71ec5b4e2f6332062ad> .
+
+<https://example.org/bench/equip/device-54545> a s223:Concept,
+        s223:Connectable,
+        s223:Equipment ;
+    s223:actuatedByProperty <https://example.org/bench/point/0170bf21a9dda5b66310>,
+        <https://example.org/bench/point/3442e3a438c5e9e43ff7>,
+        <https://example.org/bench/point/ace91276571b8635e953> ;
+    s223:hasProperty <https://example.org/bench/point/0170bf21a9dda5b66310>,
+        <https://example.org/bench/point/3442e3a438c5e9e43ff7>,
+        <https://example.org/bench/point/ace91276571b8635e953> .
+
+<https://example.org/bench/point/16656bc9a77de6ae0225> a s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedObservableProperty,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/binary-input,10020" ;
+    s223:hasEnumerationKind s223:EnumerationKind-Binary ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/9fcec3cf20dccc7ffc11> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/9fcec3cf20dccc7ffc11> .
+
+<https://example.org/bench/point/26f42997fec9f04fa4de> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-input,10044" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/eba4a820ee9700bd38c9> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/eba4a820ee9700bd38c9> .
+
+<https://example.org/bench/point/412da77f5d81caa5862a> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-input,1192" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/8f262ddff661ed4437b3> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/8f262ddff661ed4437b3> .
+
+<https://example.org/bench/point/4aee8c8b1e54726bfce9> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-input,10014" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/a14abafcf127f022092e> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/a14abafcf127f022092e> .
+
+<https://example.org/bench/point/60bdda12feb014f2ecff> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/file,12" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/47b24bc58c532641d480> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/47b24bc58c532641d480> .
+
+<https://example.org/bench/point/742783048f1b95e482a5> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-input,9334" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/f0d9b5041c7ed3ac2677> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/f0d9b5041c7ed3ac2677> .
+
+<https://example.org/bench/point/841077682e30157fbde5> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/file,2" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/d7800923a7484aa8cfb3> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/d7800923a7484aa8cfb3> .
+
+<https://example.org/bench/point/8dd002f571486dab8cdf> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/file,11" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/af16bae0471c37609839> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/af16bae0471c37609839> .
+
+<https://example.org/bench/point/9673219500c58db7c49f> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-input,1173" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/f363ec88120e146d46d2> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/f363ec88120e146d46d2> .
+
+<https://example.org/bench/point/9705189d7c46e71f0050> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/file,25" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/e1c34bc3a58c92fadd31> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/e1c34bc3a58c92fadd31> .
+
+<https://example.org/bench/point/99c4f21128c1120393e8> a s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedObservableProperty,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/binary-input,9429" ;
+    s223:hasEnumerationKind s223:EnumerationKind-Binary ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/e380eb33161f62ba2f4d> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/e380eb33161f62ba2f4d> .
+
+<https://example.org/bench/point/a637549f50a96fc9e92d> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/file,1" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/9867e9bf58b326979924> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/9867e9bf58b326979924> .
+
+<https://example.org/bench/point/be537cda4df49051de2a> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/file,3" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/f9c5dbd9fc4dcc41d01a> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/f9c5dbd9fc4dcc41d01a> .
+
+<https://example.org/bench/point/bf38bb6802c2552bca2d> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-input,1168" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/0c49b4328bf62456bee7> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/0c49b4328bf62456bee7> .
+
+<https://example.org/bench/point/e99e164ac82233a0ae1e> a s223:Concept,
+        s223:ObservableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-input,1179" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/e3f184a0e9bd1f5b03d2> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/e3f184a0e9bd1f5b03d2> .
+
+<bacnet://5007/analog-input,10014> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-input,10014" ;
+    bacnet2024:object-name "bacnet://5007/analog-input,10014" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-input .
+
+<bacnet://5007/analog-input,10044> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-input,10044" ;
+    bacnet2024:object-name "bacnet://5007/analog-input,10044" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-input .
+
+<bacnet://5007/analog-input,1168> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-input,1168" ;
+    bacnet2024:object-name "bacnet://5007/analog-input,1168" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-input .
+
+<bacnet://5007/analog-input,1173> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-input,1173" ;
+    bacnet2024:object-name "bacnet://5007/analog-input,1173" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-input .
+
+<bacnet://5007/analog-input,1179> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-input,1179" ;
+    bacnet2024:object-name "bacnet://5007/analog-input,1179" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-input .
+
+<bacnet://5007/analog-input,1192> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-input,1192" ;
+    bacnet2024:object-name "bacnet://5007/analog-input,1192" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-input .
+
+<bacnet://5007/analog-input,9334> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-input,9334" ;
+    bacnet2024:object-name "bacnet://5007/analog-input,9334" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-input .
+
+<bacnet://5007/analog-output,10032> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-output,10032" ;
+    bacnet2024:object-name "bacnet://5007/analog-output,10032" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-output .
+
+<bacnet://5007/analog-output,10035> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-output,10035" ;
+    bacnet2024:object-name "bacnet://5007/analog-output,10035" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-output .
+
+<bacnet://5007/analog-output,10038> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-output,10038" ;
+    bacnet2024:object-name "bacnet://5007/analog-output,10038" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-output .
+
+<bacnet://5007/analog-output,2466> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-output,2466" ;
+    bacnet2024:object-name "bacnet://5007/analog-output,2466" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-output .
+
+<bacnet://5007/analog-value,10007> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10007" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10007" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10010> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10010" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10010" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10011> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10011" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10011" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10012> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10012" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10012" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10013> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10013" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10013" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10015> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10015" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10015" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10016> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10016" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10016" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10021> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10021" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10021" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10025> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10025" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10025" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10028> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10028" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10028" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10031> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10031" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10031" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10033> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10033" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10033" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10034> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10034" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10034" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10036> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10036" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10036" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10037> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10037" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10037" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10039> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10039" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10039" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,10040> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,10040" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,10040" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,169012> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,169012" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,169012" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,169013> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,169013" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,169013" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,169020> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,169020" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,169020" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,169021> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,169021" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,169021" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,169030> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,169030" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,169030" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,169031> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,169031" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,169031" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,169040> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,169040" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,169040" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,169041> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,169041" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,169041" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,237957> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,237957" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,237957" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,237958> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,237958" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,237958" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,238001> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,238001" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,238001" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,238002> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,238002" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,238002" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/analog-value,238198> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,238198" ;
+    bacnet2024:object-name "bacnet://5007/analog-value,238198" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://5007/binary-input,10020> a bacnet2024:Object ;
+    bacnet2024:object-identifier "binary-input,10020" ;
+    bacnet2024:object-name "bacnet://5007/binary-input,10020" ;
+    bacnet2024:object-type bacnet2024:ObjectType.binary-input .
+
+<bacnet://5007/binary-input,9429> a bacnet2024:Object ;
+    bacnet2024:object-identifier "binary-input,9429" ;
+    bacnet2024:object-name "bacnet://5007/binary-input,9429" ;
+    bacnet2024:object-type bacnet2024:ObjectType.binary-input .
+
+<bacnet://5007/binary-output,10005> a bacnet2024:Object ;
+    bacnet2024:object-identifier "binary-output,10005" ;
+    bacnet2024:object-name "bacnet://5007/binary-output,10005" ;
+    bacnet2024:object-type bacnet2024:ObjectType.binary-output .
+
+<bacnet://5007/binary-output,10008> a bacnet2024:Object ;
+    bacnet2024:object-identifier "binary-output,10008" ;
+    bacnet2024:object-name "bacnet://5007/binary-output,10008" ;
+    bacnet2024:object-type bacnet2024:ObjectType.binary-output .
+
+<bacnet://5007/binary-output,10023> a bacnet2024:Object ;
+    bacnet2024:object-identifier "binary-output,10023" ;
+    bacnet2024:object-name "bacnet://5007/binary-output,10023" ;
+    bacnet2024:object-type bacnet2024:ObjectType.binary-output .
+
+<bacnet://5007/binary-output,10026> a bacnet2024:Object ;
+    bacnet2024:object-identifier "binary-output,10026" ;
+    bacnet2024:object-name "bacnet://5007/binary-output,10026" ;
+    bacnet2024:object-type bacnet2024:ObjectType.binary-output .
+
+<bacnet://5007/binary-output,10029> a bacnet2024:Object ;
+    bacnet2024:object-identifier "binary-output,10029" ;
+    bacnet2024:object-name "bacnet://5007/binary-output,10029" ;
+    bacnet2024:object-type bacnet2024:ObjectType.binary-output .
+
+<bacnet://5007/binary-value,10001> a bacnet2024:Object ;
+    bacnet2024:object-identifier "binary-value,10001" ;
+    bacnet2024:object-name "bacnet://5007/binary-value,10001" ;
+    bacnet2024:object-type bacnet2024:ObjectType.binary-value .
+
+<bacnet://5007/binary-value,10002> a bacnet2024:Object ;
+    bacnet2024:object-identifier "binary-value,10002" ;
+    bacnet2024:object-name "bacnet://5007/binary-value,10002" ;
+    bacnet2024:object-type bacnet2024:ObjectType.binary-value .
+
+<bacnet://5007/file,1> a bacnet2024:Object ;
+    bacnet2024:object-identifier "file,1" ;
+    bacnet2024:object-name "bacnet://5007/file,1" ;
+    bacnet2024:object-type bacnet2024:ObjectType.file .
+
+<bacnet://5007/file,11> a bacnet2024:Object ;
+    bacnet2024:object-identifier "file,11" ;
+    bacnet2024:object-name "bacnet://5007/file,11" ;
+    bacnet2024:object-type bacnet2024:ObjectType.file .
+
+<bacnet://5007/file,12> a bacnet2024:Object ;
+    bacnet2024:object-identifier "file,12" ;
+    bacnet2024:object-name "bacnet://5007/file,12" ;
+    bacnet2024:object-type bacnet2024:ObjectType.file .
+
+<bacnet://5007/file,2> a bacnet2024:Object ;
+    bacnet2024:object-identifier "file,2" ;
+    bacnet2024:object-name "bacnet://5007/file,2" ;
+    bacnet2024:object-type bacnet2024:ObjectType.file .
+
+<bacnet://5007/file,25> a bacnet2024:Object ;
+    bacnet2024:object-identifier "file,25" ;
+    bacnet2024:object-name "bacnet://5007/file,25" ;
+    bacnet2024:object-type bacnet2024:ObjectType.file .
+
+<bacnet://5007/file,3> a bacnet2024:Object ;
+    bacnet2024:object-identifier "file,3" ;
+    bacnet2024:object-name "bacnet://5007/file,3" ;
+    bacnet2024:object-type bacnet2024:ObjectType.file .
+
+<bacnet://5007/multi-state-value,10003> a bacnet2024:Object ;
+    bacnet2024:object-identifier "multi-state-value,10003" ;
+    bacnet2024:object-name "bacnet://5007/multi-state-value,10003" ;
+    bacnet2024:object-type bacnet2024:ObjectType.multi-state-value .
+
+<bacnet://5007/multi-state-value,10004> a bacnet2024:Object ;
+    bacnet2024:object-identifier "multi-state-value,10004" ;
+    bacnet2024:object-name "bacnet://5007/multi-state-value,10004" ;
+    bacnet2024:object-type bacnet2024:ObjectType.multi-state-value .
+
+<bacnet://5007/multi-state-value,10006> a bacnet2024:Object ;
+    bacnet2024:object-identifier "multi-state-value,10006" ;
+    bacnet2024:object-name "bacnet://5007/multi-state-value,10006" ;
+    bacnet2024:object-type bacnet2024:ObjectType.multi-state-value .
+
+<bacnet://5007/multi-state-value,10009> a bacnet2024:Object ;
+    bacnet2024:object-identifier "multi-state-value,10009" ;
+    bacnet2024:object-name "bacnet://5007/multi-state-value,10009" ;
+    bacnet2024:object-type bacnet2024:ObjectType.multi-state-value .
+
+<bacnet://5007/multi-state-value,10022> a bacnet2024:Object ;
+    bacnet2024:object-identifier "multi-state-value,10022" ;
+    bacnet2024:object-name "bacnet://5007/multi-state-value,10022" ;
+    bacnet2024:object-type bacnet2024:ObjectType.multi-state-value .
+
+<bacnet://5007/multi-state-value,10024> a bacnet2024:Object ;
+    bacnet2024:object-identifier "multi-state-value,10024" ;
+    bacnet2024:object-name "bacnet://5007/multi-state-value,10024" ;
+    bacnet2024:object-type bacnet2024:ObjectType.multi-state-value .
+
+<bacnet://5007/multi-state-value,10027> a bacnet2024:Object ;
+    bacnet2024:object-identifier "multi-state-value,10027" ;
+    bacnet2024:object-name "bacnet://5007/multi-state-value,10027" ;
+    bacnet2024:object-type bacnet2024:ObjectType.multi-state-value .
+
+<bacnet://5007/multi-state-value,10030> a bacnet2024:Object ;
+    bacnet2024:object-identifier "multi-state-value,10030" ;
+    bacnet2024:object-name "bacnet://5007/multi-state-value,10030" ;
+    bacnet2024:object-type bacnet2024:ObjectType.multi-state-value .
+
+<bacnet://5007/multi-state-value,238197> a bacnet2024:Object ;
+    bacnet2024:object-identifier "multi-state-value,238197" ;
+    bacnet2024:object-name "bacnet://5007/multi-state-value,238197" ;
+    bacnet2024:object-type bacnet2024:ObjectType.multi-state-value .
+
+<bacnet://54545/analog-value,1> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,1" ;
+    bacnet2024:object-name "bacnet://54545/analog-value,1" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://54545/analog-value,2> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,2" ;
+    bacnet2024:object-name "bacnet://54545/analog-value,2" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<bacnet://54545/analog-value,3> a bacnet2024:Object ;
+    bacnet2024:object-identifier "analog-value,3" ;
+    bacnet2024:object-name "bacnet://54545/analog-value,3" ;
+    bacnet2024:object-type bacnet2024:ObjectType.analog-value .
+
+<https://example.org/bench/bacnet-ref/08bffefa4e35035c45d4> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10037" ;
+    bacnet:object-name "bacnet://5007/analog-value,10037" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10037" .
+
+<https://example.org/bench/bacnet-ref/0a730022eaad783c2e61> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "multi-state-value,10027" ;
+    bacnet:object-name "bacnet://5007/multi-state-value,10027" ;
+    bacnet:object-type "multi-state-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/multi-state-value,10027" .
+
+<https://example.org/bench/bacnet-ref/0c49b4328bf62456bee7> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-input,1168" ;
+    bacnet:object-name "bacnet://5007/analog-input,1168" ;
+    bacnet:object-type "analog-input" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-input,1168" .
+
+<https://example.org/bench/bacnet-ref/13117035127068755851> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,169020" ;
+    bacnet:object-name "bacnet://5007/analog-value,169020" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,169020" .
+
+<https://example.org/bench/bacnet-ref/26f5318222fddcf71b7c> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "binary-output,10005" ;
+    bacnet:object-name "bacnet://5007/binary-output,10005" ;
+    bacnet:object-type "binary-output" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/binary-output,10005" .
+
+<https://example.org/bench/bacnet-ref/2792e572100bbaeb827a> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-output,10032" ;
+    bacnet:object-name "bacnet://5007/analog-output,10032" ;
+    bacnet:object-type "analog-output" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-output,10032" .
+
+<https://example.org/bench/bacnet-ref/29941fafd47717a9eac0> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "multi-state-value,10004" ;
+    bacnet:object-name "bacnet://5007/multi-state-value,10004" ;
+    bacnet:object-type "multi-state-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/multi-state-value,10004" .
+
+<https://example.org/bench/bacnet-ref/2ca4d5e075838ea876c9> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,54545" ;
+    bacnet:object-identifier "analog-value,1" ;
+    bacnet:object-name "bacnet://54545/analog-value,1" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://54545> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://54545/analog-value,1" .
+
+<https://example.org/bench/bacnet-ref/30e6552567e3cbb81415> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10036" ;
+    bacnet:object-name "bacnet://5007/analog-value,10036" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10036" .
+
+<https://example.org/bench/bacnet-ref/33a1a30af8938dd0ebb4> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,238002" ;
+    bacnet:object-name "bacnet://5007/analog-value,238002" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,238002" .
+
+<https://example.org/bench/bacnet-ref/39028f9c1ba876b3dff1> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-output,10038" ;
+    bacnet:object-name "bacnet://5007/analog-output,10038" ;
+    bacnet:object-type "analog-output" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-output,10038" .
+
+<https://example.org/bench/bacnet-ref/3d1bc3d4c2c56ccfd514> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10033" ;
+    bacnet:object-name "bacnet://5007/analog-value,10033" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10033" .
+
+<https://example.org/bench/bacnet-ref/3fb409070e6460dbe649> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10013" ;
+    bacnet:object-name "bacnet://5007/analog-value,10013" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10013" .
+
+<https://example.org/bench/bacnet-ref/41bb46b19699e1831823> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,169041" ;
+    bacnet:object-name "bacnet://5007/analog-value,169041" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,169041" .
+
+<https://example.org/bench/bacnet-ref/42c5ce0cde10e7c8ec9c> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "binary-output,10008" ;
+    bacnet:object-name "bacnet://5007/binary-output,10008" ;
+    bacnet:object-type "binary-output" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/binary-output,10008" .
+
+<https://example.org/bench/bacnet-ref/47b24bc58c532641d480> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "file,12" ;
+    bacnet:object-name "bacnet://5007/file,12" ;
+    bacnet:object-type "file" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/file,12" .
+
+<https://example.org/bench/bacnet-ref/4f179a0c3f3f463f6bf0> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10010" ;
+    bacnet:object-name "bacnet://5007/analog-value,10010" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10010" .
+
+<https://example.org/bench/bacnet-ref/535c8913a085c2d8b16d> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "multi-state-value,10030" ;
+    bacnet:object-name "bacnet://5007/multi-state-value,10030" ;
+    bacnet:object-type "multi-state-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/multi-state-value,10030" .
+
+<https://example.org/bench/bacnet-ref/59af4fac24be75b6b2bf> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,169030" ;
+    bacnet:object-name "bacnet://5007/analog-value,169030" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,169030" .
+
+<https://example.org/bench/bacnet-ref/5a47cc71c688bb681831> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "binary-output,10026" ;
+    bacnet:object-name "bacnet://5007/binary-output,10026" ;
+    bacnet:object-type "binary-output" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/binary-output,10026" .
+
+<https://example.org/bench/bacnet-ref/5c3b830164c62d80748b> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,54545" ;
+    bacnet:object-identifier "analog-value,3" ;
+    bacnet:object-name "bacnet://54545/analog-value,3" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://54545> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://54545/analog-value,3" .
+
+<https://example.org/bench/bacnet-ref/5cc61531e857d3f93a8f> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10007" ;
+    bacnet:object-name "bacnet://5007/analog-value,10007" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10007" .
+
+<https://example.org/bench/bacnet-ref/70fbcc93f5f946e95274> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "binary-value,10001" ;
+    bacnet:object-name "bacnet://5007/binary-value,10001" ;
+    bacnet:object-type "binary-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/binary-value,10001" .
+
+<https://example.org/bench/bacnet-ref/74a85798b27b8e6733db> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "multi-state-value,10003" ;
+    bacnet:object-name "bacnet://5007/multi-state-value,10003" ;
+    bacnet:object-type "multi-state-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/multi-state-value,10003" .
+
+<https://example.org/bench/bacnet-ref/74bf8fc09fe67452cdcb> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "multi-state-value,238197" ;
+    bacnet:object-name "bacnet://5007/multi-state-value,238197" ;
+    bacnet:object-type "multi-state-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/multi-state-value,238197" .
+
+<https://example.org/bench/bacnet-ref/74fe05d03323dccc20fb> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10031" ;
+    bacnet:object-name "bacnet://5007/analog-value,10031" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10031" .
+
+<https://example.org/bench/bacnet-ref/78e64521854b382458de> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "binary-value,10002" ;
+    bacnet:object-name "bacnet://5007/binary-value,10002" ;
+    bacnet:object-type "binary-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/binary-value,10002" .
+
+<https://example.org/bench/bacnet-ref/7b7212b62fc8dad84b87> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10021" ;
+    bacnet:object-name "bacnet://5007/analog-value,10021" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10021" .
+
+<https://example.org/bench/bacnet-ref/8a7153a9f64846df14d2> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10040" ;
+    bacnet:object-name "bacnet://5007/analog-value,10040" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10040" .
+
+<https://example.org/bench/bacnet-ref/8eb362c6a688283e2719> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10039" ;
+    bacnet:object-name "bacnet://5007/analog-value,10039" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10039" .
+
+<https://example.org/bench/bacnet-ref/8f262ddff661ed4437b3> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-input,1192" ;
+    bacnet:object-name "bacnet://5007/analog-input,1192" ;
+    bacnet:object-type "analog-input" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-input,1192" .
+
+<https://example.org/bench/bacnet-ref/8f6a0de17cf3c15de923> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,169013" ;
+    bacnet:object-name "bacnet://5007/analog-value,169013" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,169013" .
+
+<https://example.org/bench/bacnet-ref/97a32a6ce20df297873a> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,169040" ;
+    bacnet:object-name "bacnet://5007/analog-value,169040" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,169040" .
+
+<https://example.org/bench/bacnet-ref/984b7b19446c016c416d> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-output,2466" ;
+    bacnet:object-name "bacnet://5007/analog-output,2466" ;
+    bacnet:object-type "analog-output" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-output,2466" .
+
+<https://example.org/bench/bacnet-ref/9867e9bf58b326979924> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "file,1" ;
+    bacnet:object-name "bacnet://5007/file,1" ;
+    bacnet:object-type "file" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/file,1" .
+
+<https://example.org/bench/bacnet-ref/994fd2b4a1dc4279bbde> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,237958" ;
+    bacnet:object-name "bacnet://5007/analog-value,237958" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,237958" .
+
+<https://example.org/bench/bacnet-ref/99c87ca68cf7ba42b2d1> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "multi-state-value,10024" ;
+    bacnet:object-name "bacnet://5007/multi-state-value,10024" ;
+    bacnet:object-type "multi-state-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/multi-state-value,10024" .
+
+<https://example.org/bench/bacnet-ref/9fcec3cf20dccc7ffc11> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "binary-input,10020" ;
+    bacnet:object-name "bacnet://5007/binary-input,10020" ;
+    bacnet:object-type "binary-input" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/binary-input,10020" .
+
+<https://example.org/bench/bacnet-ref/a14abafcf127f022092e> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-input,10014" ;
+    bacnet:object-name "bacnet://5007/analog-input,10014" ;
+    bacnet:object-type "analog-input" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-input,10014" .
+
+<https://example.org/bench/bacnet-ref/a29c6746e1f898e92e68> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,238001" ;
+    bacnet:object-name "bacnet://5007/analog-value,238001" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,238001" .
+
+<https://example.org/bench/bacnet-ref/a2cf36c82a93b18078d4> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10034" ;
+    bacnet:object-name "bacnet://5007/analog-value,10034" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10034" .
+
+<https://example.org/bench/bacnet-ref/a362ebbb91d67eb3c5c3> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10016" ;
+    bacnet:object-name "bacnet://5007/analog-value,10016" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10016" .
+
+<https://example.org/bench/bacnet-ref/ac270bf87ba97d3e42cb> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,54545" ;
+    bacnet:object-identifier "analog-value,2" ;
+    bacnet:object-name "bacnet://54545/analog-value,2" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://54545> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://54545/analog-value,2" .
+
+<https://example.org/bench/bacnet-ref/aea91fc5292caf093259> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10012" ;
+    bacnet:object-name "bacnet://5007/analog-value,10012" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10012" .
+
+<https://example.org/bench/bacnet-ref/af16bae0471c37609839> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "file,11" ;
+    bacnet:object-name "bacnet://5007/file,11" ;
+    bacnet:object-type "file" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/file,11" .
+
+<https://example.org/bench/bacnet-ref/b364d6fb7f030c2621f0> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,238198" ;
+    bacnet:object-name "bacnet://5007/analog-value,238198" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,238198" .
+
+<https://example.org/bench/bacnet-ref/b646348fd0d15b541822> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,169031" ;
+    bacnet:object-name "bacnet://5007/analog-value,169031" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,169031" .
+
+<https://example.org/bench/bacnet-ref/bb1fdb32a0a67171ec4d> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "multi-state-value,10009" ;
+    bacnet:object-name "bacnet://5007/multi-state-value,10009" ;
+    bacnet:object-type "multi-state-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/multi-state-value,10009" .
+
+<https://example.org/bench/bacnet-ref/c4998cab19e0bf1151da> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,169021" ;
+    bacnet:object-name "bacnet://5007/analog-value,169021" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,169021" .
+
+<https://example.org/bench/bacnet-ref/c80b1eb94d287c6df7bc> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "multi-state-value,10022" ;
+    bacnet:object-name "bacnet://5007/multi-state-value,10022" ;
+    bacnet:object-type "multi-state-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/multi-state-value,10022" .
+
+<https://example.org/bench/bacnet-ref/cebb3b20d81c383d4453> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "binary-output,10029" ;
+    bacnet:object-name "bacnet://5007/binary-output,10029" ;
+    bacnet:object-type "binary-output" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/binary-output,10029" .
+
+<https://example.org/bench/bacnet-ref/d28307e10e1491ff11fb> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,237957" ;
+    bacnet:object-name "bacnet://5007/analog-value,237957" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,237957" .
+
+<https://example.org/bench/bacnet-ref/d751048f1e72b8dd124a> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "multi-state-value,10006" ;
+    bacnet:object-name "bacnet://5007/multi-state-value,10006" ;
+    bacnet:object-type "multi-state-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/multi-state-value,10006" .
+
+<https://example.org/bench/bacnet-ref/d7800923a7484aa8cfb3> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "file,2" ;
+    bacnet:object-name "bacnet://5007/file,2" ;
+    bacnet:object-type "file" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/file,2" .
+
+<https://example.org/bench/bacnet-ref/d87095fa1388247b2e62> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10015" ;
+    bacnet:object-name "bacnet://5007/analog-value,10015" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10015" .
+
+<https://example.org/bench/bacnet-ref/da3513831fa9ddfa4923> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "binary-output,10023" ;
+    bacnet:object-name "bacnet://5007/binary-output,10023" ;
+    bacnet:object-type "binary-output" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/binary-output,10023" .
+
+<https://example.org/bench/bacnet-ref/defcfc9f12050c62871b> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10011" ;
+    bacnet:object-name "bacnet://5007/analog-value,10011" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10011" .
+
+<https://example.org/bench/bacnet-ref/e1c34bc3a58c92fadd31> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "file,25" ;
+    bacnet:object-name "bacnet://5007/file,25" ;
+    bacnet:object-type "file" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/file,25" .
+
+<https://example.org/bench/bacnet-ref/e380eb33161f62ba2f4d> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "binary-input,9429" ;
+    bacnet:object-name "bacnet://5007/binary-input,9429" ;
+    bacnet:object-type "binary-input" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/binary-input,9429" .
+
+<https://example.org/bench/bacnet-ref/e3f184a0e9bd1f5b03d2> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-input,1179" ;
+    bacnet:object-name "bacnet://5007/analog-input,1179" ;
+    bacnet:object-type "analog-input" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-input,1179" .
+
+<https://example.org/bench/bacnet-ref/e67294f73aea8e51dfaf> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10028" ;
+    bacnet:object-name "bacnet://5007/analog-value,10028" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10028" .
+
+<https://example.org/bench/bacnet-ref/eac015ec0064fb754bf6> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-output,10035" ;
+    bacnet:object-name "bacnet://5007/analog-output,10035" ;
+    bacnet:object-type "analog-output" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-output,10035" .
+
+<https://example.org/bench/bacnet-ref/eba4a820ee9700bd38c9> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-input,10044" ;
+    bacnet:object-name "bacnet://5007/analog-input,10044" ;
+    bacnet:object-type "analog-input" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-input,10044" .
+
+<https://example.org/bench/bacnet-ref/f0d9b5041c7ed3ac2677> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-input,9334" ;
+    bacnet:object-name "bacnet://5007/analog-input,9334" ;
+    bacnet:object-type "analog-input" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-input,9334" .
+
+<https://example.org/bench/bacnet-ref/f3436eb3d64e39b04db2> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,10025" ;
+    bacnet:object-name "bacnet://5007/analog-value,10025" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,10025" .
+
+<https://example.org/bench/bacnet-ref/f363ec88120e146d46d2> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-input,1173" ;
+    bacnet:object-name "bacnet://5007/analog-input,1173" ;
+    bacnet:object-type "analog-input" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-input,1173" .
+
+<https://example.org/bench/bacnet-ref/f9c5dbd9fc4dcc41d01a> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "file,3" ;
+    bacnet:object-name "bacnet://5007/file,3" ;
+    bacnet:object-type "file" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/file,3" .
+
+<https://example.org/bench/bacnet-ref/fd4acec8bfeb7480dcc3> a s223:BACnetExternalReference,
+        s223:Concept,
+        s223:ExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,5007" ;
+    bacnet:object-identifier "analog-value,169012" ;
+    bacnet:object-name "bacnet://5007/analog-value,169012" ;
+    bacnet:object-type "analog-value" ;
+    bacnet:objectOf <bacnet://5007> ;
+    bacnet:property-identifier "present-value" ;
+    ref:BACnetURI "bacnet://5007/analog-value,169012" .
+
+<https://example.org/bench/point/0170bf21a9dda5b66310> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://54545/analog-value,1" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/2ca4d5e075838ea876c9> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/2ca4d5e075838ea876c9> .
+
+<https://example.org/bench/point/02902f0f262c86e7a052> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10012" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/aea91fc5292caf093259> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/aea91fc5292caf093259> .
+
+<https://example.org/bench/point/07d0565a81aaf82b5486> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/binary-output,10005" ;
+    s223:hasEnumerationKind s223:EnumerationKind-Binary ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/26f5318222fddcf71b7c> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/26f5318222fddcf71b7c> .
+
+<https://example.org/bench/point/0c5e6ce9ba2bd71b81f4> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10007" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/5cc61531e857d3f93a8f> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/5cc61531e857d3f93a8f> .
+
+<https://example.org/bench/point/0de211486455b6408c26> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10015" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/d87095fa1388247b2e62> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/d87095fa1388247b2e62> .
+
+<https://example.org/bench/point/1649526de8d439740e0d> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10031" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/74fe05d03323dccc20fb> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/74fe05d03323dccc20fb> .
+
+<https://example.org/bench/point/1acfd8ece193d5c1dc42> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10011" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/defcfc9f12050c62871b> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/defcfc9f12050c62871b> .
+
+<https://example.org/bench/point/2566ecbbdbc336fde853> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,169012" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/fd4acec8bfeb7480dcc3> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/fd4acec8bfeb7480dcc3> .
+
+<https://example.org/bench/point/2777fa16b7a9e053ada5> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/binary-value,10002" ;
+    s223:hasEnumerationKind s223:EnumerationKind-Binary ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/78e64521854b382458de> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/78e64521854b382458de> .
+
+<https://example.org/bench/point/2ac90a8a6a04746701be> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/multi-state-value,10004" ;
+    s223:hasEnumerationKind <https://example.org/bench/enumeration-kind/4c9211018e8121ce> ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/29941fafd47717a9eac0> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/29941fafd47717a9eac0> .
+
+<https://example.org/bench/point/335b5321314741e24aa4> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10013" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/3fb409070e6460dbe649> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/3fb409070e6460dbe649> .
+
+<https://example.org/bench/point/341d0a9969fbb1be4f5c> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/binary-output,10029" ;
+    s223:hasEnumerationKind s223:EnumerationKind-Binary ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/cebb3b20d81c383d4453> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/cebb3b20d81c383d4453> .
+
+<https://example.org/bench/point/3442e3a438c5e9e43ff7> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://54545/analog-value,2" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/ac270bf87ba97d3e42cb> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/ac270bf87ba97d3e42cb> .
+
+<https://example.org/bench/point/39c6dc12ec9303b298c1> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10037" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/08bffefa4e35035c45d4> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/08bffefa4e35035c45d4> .
+
+<https://example.org/bench/point/3c1dd50ad2b3ce595d77> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10025" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/f3436eb3d64e39b04db2> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/f3436eb3d64e39b04db2> .
+
+<https://example.org/bench/point/439c63f31b67be8ff76d> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,238002" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/33a1a30af8938dd0ebb4> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/33a1a30af8938dd0ebb4> .
+
+<https://example.org/bench/point/465f63541344fa694b00> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,169020" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/13117035127068755851> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/13117035127068755851> .
+
+<https://example.org/bench/point/46eb16f8734a68a69ce9> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/binary-value,10001" ;
+    s223:hasEnumerationKind s223:EnumerationKind-Binary ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/70fbcc93f5f946e95274> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/70fbcc93f5f946e95274> .
+
+<https://example.org/bench/point/4b3fd05af7df379f78e8> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,169031" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/b646348fd0d15b541822> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/b646348fd0d15b541822> .
+
+<https://example.org/bench/point/4dd4129a03c865f36869> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/multi-state-value,10003" ;
+    s223:hasEnumerationKind <https://example.org/bench/enumeration-kind/4c9211018e8121ce> ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/74a85798b27b8e6733db> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/74a85798b27b8e6733db> .
+
+<https://example.org/bench/point/529ee02b5f8d70caa22a> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/multi-state-value,10024" ;
+    s223:hasEnumerationKind <https://example.org/bench/enumeration-kind/4c9211018e8121ce> ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/99c87ca68cf7ba42b2d1> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/99c87ca68cf7ba42b2d1> .
+
+<https://example.org/bench/point/53ccf018009348c81bab> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,238198" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/b364d6fb7f030c2621f0> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/b364d6fb7f030c2621f0> .
+
+<https://example.org/bench/point/57a7e488e2eefb7e15cd> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-output,2466" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/984b7b19446c016c416d> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/984b7b19446c016c416d> .
+
+<https://example.org/bench/point/618ae3f3ebf53775e722> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/multi-state-value,10027" ;
+    s223:hasEnumerationKind <https://example.org/bench/enumeration-kind/4c9211018e8121ce> ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/0a730022eaad783c2e61> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/0a730022eaad783c2e61> .
+
+<https://example.org/bench/point/6365926e9f37e568588f> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-output,10032" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/2792e572100bbaeb827a> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/2792e572100bbaeb827a> .
+
+<https://example.org/bench/point/637688a0dc9a05685f5a> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10040" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/8a7153a9f64846df14d2> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/8a7153a9f64846df14d2> .
+
+<https://example.org/bench/point/679511724e8757b64c03> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,169040" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/97a32a6ce20df297873a> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/97a32a6ce20df297873a> .
+
+<https://example.org/bench/point/6f150eb26a50f05b5b9f> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/multi-state-value,10030" ;
+    s223:hasEnumerationKind <https://example.org/bench/enumeration-kind/4c9211018e8121ce> ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/535c8913a085c2d8b16d> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/535c8913a085c2d8b16d> .
+
+<https://example.org/bench/point/7547aa08e2f842b2f094> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/binary-output,10023" ;
+    s223:hasEnumerationKind s223:EnumerationKind-Binary ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/da3513831fa9ddfa4923> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/da3513831fa9ddfa4923> .
+
+<https://example.org/bench/point/76e21b42ade070857884> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10034" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/a2cf36c82a93b18078d4> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/a2cf36c82a93b18078d4> .
+
+<https://example.org/bench/point/7a66d449ceb38f944071> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10033" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/3d1bc3d4c2c56ccfd514> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/3d1bc3d4c2c56ccfd514> .
+
+<https://example.org/bench/point/8da6a277c5f4df32eae6> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,237957" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/d28307e10e1491ff11fb> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/d28307e10e1491ff11fb> .
+
+<https://example.org/bench/point/a2cf969fdf88e102a249> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,238001" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/a29c6746e1f898e92e68> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/a29c6746e1f898e92e68> .
+
+<https://example.org/bench/point/a51211758a4ec6b8c14c> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/binary-output,10026" ;
+    s223:hasEnumerationKind s223:EnumerationKind-Binary ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/5a47cc71c688bb681831> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/5a47cc71c688bb681831> .
+
+<https://example.org/bench/point/a74a78c5078be224dee9> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/multi-state-value,10022" ;
+    s223:hasEnumerationKind <https://example.org/bench/enumeration-kind/4c9211018e8121ce> ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/c80b1eb94d287c6df7bc> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/c80b1eb94d287c6df7bc> .
+
+<https://example.org/bench/point/ace91276571b8635e953> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://54545/analog-value,3" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/5c3b830164c62d80748b> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/5c3b830164c62d80748b> .
+
+<https://example.org/bench/point/af986af9484b0e67f32e> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10010" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/4f179a0c3f3f463f6bf0> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/4f179a0c3f3f463f6bf0> .
+
+<https://example.org/bench/point/b23bfda0bf1695bb53f9> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10036" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/30e6552567e3cbb81415> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/30e6552567e3cbb81415> .
+
+<https://example.org/bench/point/b722cdd34db42a6996a0> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,237958" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/994fd2b4a1dc4279bbde> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/994fd2b4a1dc4279bbde> .
+
+<https://example.org/bench/point/b9f18a34b8d730283cac> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,169013" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/8f6a0de17cf3c15de923> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/8f6a0de17cf3c15de923> .
+
+<https://example.org/bench/point/bc34d829e053c2661e81> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10016" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/a362ebbb91d67eb3c5c3> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/a362ebbb91d67eb3c5c3> .
+
+<https://example.org/bench/point/bda4c399a8badaf0d622> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10039" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/8eb362c6a688283e2719> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/8eb362c6a688283e2719> .
+
+<https://example.org/bench/point/bf450cb0b6192fa5a32c> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10028" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/e67294f73aea8e51dfaf> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/e67294f73aea8e51dfaf> .
+
+<https://example.org/bench/point/bf98a97dd611b0024a44> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/multi-state-value,238197" ;
+    s223:hasEnumerationKind <https://example.org/bench/enumeration-kind/4c9211018e8121ce> ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/74bf8fc09fe67452cdcb> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/74bf8fc09fe67452cdcb> .
+
+<https://example.org/bench/point/c1d1e4261605edb2fdac> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,169030" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/59af4fac24be75b6b2bf> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/59af4fac24be75b6b2bf> .
+
+<https://example.org/bench/point/c342287c2b939c01222f> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/multi-state-value,10006" ;
+    s223:hasEnumerationKind <https://example.org/bench/enumeration-kind/4c9211018e8121ce> ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/d751048f1e72b8dd124a> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/d751048f1e72b8dd124a> .
+
+<https://example.org/bench/point/c7a431986222412ae7eb> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/binary-output,10008" ;
+    s223:hasEnumerationKind s223:EnumerationKind-Binary ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/42c5ce0cde10e7c8ec9c> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/42c5ce0cde10e7c8ec9c> .
+
+<https://example.org/bench/point/d814fc23f57802101897> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-output,10038" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/39028f9c1ba876b3dff1> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/39028f9c1ba876b3dff1> .
+
+<https://example.org/bench/point/d85cb6a43df1339efa01> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,10021" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/7b7212b62fc8dad84b87> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/7b7212b62fc8dad84b87> .
+
+<https://example.org/bench/point/e7ee6dadc37d15550094> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,169041" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/41bb46b19699e1831823> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/41bb46b19699e1831823> .
+
+<https://example.org/bench/point/e89c3e5898b359892a90> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-output,10035" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/eac015ec0064fb754bf6> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/eac015ec0064fb754bf6> .
+
+<https://example.org/bench/point/f455c0b28e138bf4a0e5> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:Property ;
+    rdfs:label "bacnet://5007/analog-value,169021" ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/c4998cab19e0bf1151da> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/c4998cab19e0bf1151da> .
+
+<https://example.org/bench/point/f71ec5b4e2f6332062ad> a s223:ActuatableProperty,
+        s223:Concept,
+        s223:EnumerableProperty,
+        s223:EnumeratedActuatableProperty,
+        s223:Property ;
+    rdfs:label "bacnet://5007/multi-state-value,10009" ;
+    s223:hasEnumerationKind <https://example.org/bench/enumeration-kind/4c9211018e8121ce> ;
+    s223:hasExternalReference <https://example.org/bench/bacnet-ref/bb1fdb32a0a67171ec4d> ;
+    ref:hasExternalReference <https://example.org/bench/bacnet-ref/bb1fdb32a0a67171ec4d> .
+
+<bacnet://54545> a bacnet:BACnetDevice,
+        bacnet:Device,
+        bacnet2024:Device ;
+    bacnet:contains <bacnet://54545/analog-value,1>,
+        <bacnet://54545/analog-value,2>,
+        <bacnet://54545/analog-value,3> ;
+    bacnet:device-instance "54545"^^xsd:nonNegativeInteger ;
+    bacnet2024:contains <bacnet://54545/analog-value,1>,
+        <bacnet://54545/analog-value,2>,
+        <bacnet://54545/analog-value,3> ;
+    bacnet2024:device-instance "54545"^^xsd:nonNegativeInteger .
+
+s223:EnumerationKind-Binary a s223:EnumerationKind .
+
+<https://example.org/bench/enumeration-kind/4c9211018e8121ce> a s223:Concept,
+        s223:EnumerationKind .
+
+<bacnet://5007> a bacnet:BACnetDevice,
+        bacnet:Device,
+        bacnet2024:Device ;
+    bacnet:contains <bacnet://5007/analog-input,10014>,
+        <bacnet://5007/analog-input,10044>,
+        <bacnet://5007/analog-input,1168>,
+        <bacnet://5007/analog-input,1173>,
+        <bacnet://5007/analog-input,1179>,
+        <bacnet://5007/analog-input,1192>,
+        <bacnet://5007/analog-input,9334>,
+        <bacnet://5007/analog-output,10032>,
+        <bacnet://5007/analog-output,10035>,
+        <bacnet://5007/analog-output,10038>,
+        <bacnet://5007/analog-output,2466>,
+        <bacnet://5007/analog-value,10007>,
+        <bacnet://5007/analog-value,10010>,
+        <bacnet://5007/analog-value,10011>,
+        <bacnet://5007/analog-value,10012>,
+        <bacnet://5007/analog-value,10013>,
+        <bacnet://5007/analog-value,10015>,
+        <bacnet://5007/analog-value,10016>,
+        <bacnet://5007/analog-value,10021>,
+        <bacnet://5007/analog-value,10025>,
+        <bacnet://5007/analog-value,10028>,
+        <bacnet://5007/analog-value,10031>,
+        <bacnet://5007/analog-value,10033>,
+        <bacnet://5007/analog-value,10034>,
+        <bacnet://5007/analog-value,10036>,
+        <bacnet://5007/analog-value,10037>,
+        <bacnet://5007/analog-value,10039>,
+        <bacnet://5007/analog-value,10040>,
+        <bacnet://5007/analog-value,169012>,
+        <bacnet://5007/analog-value,169013>,
+        <bacnet://5007/analog-value,169020>,
+        <bacnet://5007/analog-value,169021>,
+        <bacnet://5007/analog-value,169030>,
+        <bacnet://5007/analog-value,169031>,
+        <bacnet://5007/analog-value,169040>,
+        <bacnet://5007/analog-value,169041>,
+        <bacnet://5007/analog-value,237957>,
+        <bacnet://5007/analog-value,237958>,
+        <bacnet://5007/analog-value,238001>,
+        <bacnet://5007/analog-value,238002>,
+        <bacnet://5007/analog-value,238198>,
+        <bacnet://5007/binary-input,10020>,
+        <bacnet://5007/binary-input,9429>,
+        <bacnet://5007/binary-output,10005>,
+        <bacnet://5007/binary-output,10008>,
+        <bacnet://5007/binary-output,10023>,
+        <bacnet://5007/binary-output,10026>,
+        <bacnet://5007/binary-output,10029>,
+        <bacnet://5007/binary-value,10001>,
+        <bacnet://5007/binary-value,10002>,
+        <bacnet://5007/file,1>,
+        <bacnet://5007/file,11>,
+        <bacnet://5007/file,12>,
+        <bacnet://5007/file,2>,
+        <bacnet://5007/file,25>,
+        <bacnet://5007/file,3>,
+        <bacnet://5007/multi-state-value,10003>,
+        <bacnet://5007/multi-state-value,10004>,
+        <bacnet://5007/multi-state-value,10006>,
+        <bacnet://5007/multi-state-value,10009>,
+        <bacnet://5007/multi-state-value,10022>,
+        <bacnet://5007/multi-state-value,10024>,
+        <bacnet://5007/multi-state-value,10027>,
+        <bacnet://5007/multi-state-value,10030>,
+        <bacnet://5007/multi-state-value,238197> ;
+    bacnet:device-instance "5007"^^xsd:nonNegativeInteger ;
+    bacnet2024:contains <bacnet://5007/analog-input,10014>,
+        <bacnet://5007/analog-input,10044>,
+        <bacnet://5007/analog-input,1168>,
+        <bacnet://5007/analog-input,1173>,
+        <bacnet://5007/analog-input,1179>,
+        <bacnet://5007/analog-input,1192>,
+        <bacnet://5007/analog-input,9334>,
+        <bacnet://5007/analog-output,10032>,
+        <bacnet://5007/analog-output,10035>,
+        <bacnet://5007/analog-output,10038>,
+        <bacnet://5007/analog-output,2466>,
+        <bacnet://5007/analog-value,10007>,
+        <bacnet://5007/analog-value,10010>,
+        <bacnet://5007/analog-value,10011>,
+        <bacnet://5007/analog-value,10012>,
+        <bacnet://5007/analog-value,10013>,
+        <bacnet://5007/analog-value,10015>,
+        <bacnet://5007/analog-value,10016>,
+        <bacnet://5007/analog-value,10021>,
+        <bacnet://5007/analog-value,10025>,
+        <bacnet://5007/analog-value,10028>,
+        <bacnet://5007/analog-value,10031>,
+        <bacnet://5007/analog-value,10033>,
+        <bacnet://5007/analog-value,10034>,
+        <bacnet://5007/analog-value,10036>,
+        <bacnet://5007/analog-value,10037>,
+        <bacnet://5007/analog-value,10039>,
+        <bacnet://5007/analog-value,10040>,
+        <bacnet://5007/analog-value,169012>,
+        <bacnet://5007/analog-value,169013>,
+        <bacnet://5007/analog-value,169020>,
+        <bacnet://5007/analog-value,169021>,
+        <bacnet://5007/analog-value,169030>,
+        <bacnet://5007/analog-value,169031>,
+        <bacnet://5007/analog-value,169040>,
+        <bacnet://5007/analog-value,169041>,
+        <bacnet://5007/analog-value,237957>,
+        <bacnet://5007/analog-value,237958>,
+        <bacnet://5007/analog-value,238001>,
+        <bacnet://5007/analog-value,238002>,
+        <bacnet://5007/analog-value,238198>,
+        <bacnet://5007/binary-input,10020>,
+        <bacnet://5007/binary-input,9429>,
+        <bacnet://5007/binary-output,10005>,
+        <bacnet://5007/binary-output,10008>,
+        <bacnet://5007/binary-output,10023>,
+        <bacnet://5007/binary-output,10026>,
+        <bacnet://5007/binary-output,10029>,
+        <bacnet://5007/binary-value,10001>,
+        <bacnet://5007/binary-value,10002>,
+        <bacnet://5007/file,1>,
+        <bacnet://5007/file,11>,
+        <bacnet://5007/file,12>,
+        <bacnet://5007/file,2>,
+        <bacnet://5007/file,25>,
+        <bacnet://5007/file,3>,
+        <bacnet://5007/multi-state-value,10003>,
+        <bacnet://5007/multi-state-value,10004>,
+        <bacnet://5007/multi-state-value,10006>,
+        <bacnet://5007/multi-state-value,10009>,
+        <bacnet://5007/multi-state-value,10022>,
+        <bacnet://5007/multi-state-value,10024>,
+        <bacnet://5007/multi-state-value,10027>,
+        <bacnet://5007/multi-state-value,10030>,
+        <bacnet://5007/multi-state-value,238197> ;
+    bacnet2024:device-instance "5007"^^xsd:nonNegativeInteger .
+
