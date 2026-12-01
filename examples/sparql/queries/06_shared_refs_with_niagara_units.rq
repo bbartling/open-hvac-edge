@@ -1,0 +1,17 @@
+# Data-lake join: BACnet refs both edges report, with the unit only the Niagara edge carries.
+# Run against examples/models/central-aggregated.trig.
+PREFIX s223: <http://data.ashrae.org/standard223#>
+PREFIX ref: <https://brickschema.org/schema/Brick/ref#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?uri ?unit WHERE {
+  GRAPH <urn:central:graph:bench:worker-pi-1-bacnet> {
+    ?p1 s223:hasExternalReference ?r1 . ?r1 ref:BACnetURI ?uri .
+  }
+  GRAPH <urn:central:graph:bench:worker-pi-2-niagara> {
+    ?p2 s223:hasExternalReference ?r2 . ?r2 ref:BACnetURI ?uri .
+    OPTIONAL { ?p2 qudt:hasUnit ?unit }
+  }
+  FILTER(STRSTARTS(STR(?uri), "bacnet://5007/analog-input,"))
+}
+ORDER BY ?uri

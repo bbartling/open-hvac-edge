@@ -1,0 +1,13 @@
+# Per-edge view of the central dataset: points and BACnet refs in each named graph.
+# Run against examples/models/central-aggregated.trig (one named graph per edge).
+PREFIX s223: <http://data.ashrae.org/standard223#>
+PREFIX ref: <https://brickschema.org/schema/Brick/ref#>
+
+SELECT ?graph (COUNT(DISTINCT ?point) AS ?points) (COUNT(DISTINCT ?uri) AS ?bacnetRefs) WHERE {
+  GRAPH ?graph {
+    ?point s223:hasExternalReference ?r .
+    ?r ref:BACnetURI ?uri .
+  }
+}
+GROUP BY ?graph
+ORDER BY ?graph
