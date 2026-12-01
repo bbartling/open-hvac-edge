@@ -7,11 +7,12 @@ uv run python scripts/lesson_01_mech_summary.py
 from __future__ import annotations
 
 import json
+import os
 
 from lesson_helpers import banner, client, post_sparql, print_table, wait_until_ready  # noqa: E402
 
 # --- edit these -------------------------------------------------------------
-BASE_URL = "https://sparql-playground.onrender.com"
+BASE_URL = os.environ.get("SPARQL_PLAYGROUND_URL", "http://127.0.0.1:8000")
 # BASE_URL = "http://127.0.0.1:8000"
 
 EQUIPMENT = "AHU_1"

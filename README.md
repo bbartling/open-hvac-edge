@@ -43,7 +43,31 @@ docker compose --profile bacnet up -d    # Worker Pi 1, BACnet/IP
 docker compose --profile niagara up -d   # Worker Pi 2, Niagara
 ```
 
-Details, including which routes are actually served on each Pi: [examples/edge-microdot/README.md](examples/edge-microdot/README.md).
+Details: [examples/edge-microdot/README.md](examples/edge-microdot/README.md).
+
+## Repo map
+
+| Path | What |
+| --- | --- |
+| `src/bask_223p/` | 223P export, reconcile, validation, BACnet/Niagara ingest library |
+| `examples/` | Pi image (`edge-microdot`), laptop demo (`live-ingest`), bench Turtle, SPARQL and FDD lessons — [examples/README.md](examples/README.md) |
+| `central/` | Collector that pulls edge `export.zip` and merges named graphs |
+| `docs/` | Architecture, API, CLI, station setup |
+| `tests/` | Library, graph, and example smoke tests |
+
+## Examples
+
+Curated bench artifacts (read-only, no live site data):
+
+| Lesson | Entry |
+| --- | --- |
+| Live 223P per edge and central union | [examples/models/](examples/models/) — `worker-pi-1-bacpypes3.ttl`, `worker-pi-2-niagara.ttl`, `central-aggregated.ttl` |
+| SPARQL over those Turtle files | [examples/sparql/](examples/sparql/) |
+| Open-FDD sensor sweeps (DuckDB) | [examples/fdd/](examples/fdd/) |
+| Synthetic BACnet scan for tests | [examples/bench-scan.ttl](examples/bench-scan.ttl) |
+| Retired playgrounds and central API sketches | [examples/archive/](examples/archive/) |
+
+Central collector prototypes (TTL pull, SPARQL client, pandas range check) live under [examples/archive/central-api-demos/](examples/archive/central-api-demos/).
 
 ## Drivers
 
@@ -60,7 +84,7 @@ Details, including which routes are actually served on each Pi: [examples/edge-m
 
 `central/` runs on a Windows PC or a Linux host, including the PC that runs the Niagara station. It pulls each edge's `export.zip` over HTTPS, or accepts an authenticated push, and merges the Turtle into one 223P dataset. It does not connect to controllers. Default port **8780**. Quick start, including the firewall rule: [central/README.md](central/README.md).
 
-Live Turtle from the bench, exported by each Pi on `main` and merged by the collector: [Worker Pi 1, BACnet](central/examples/live-bench/worker-pi-1-bacnet.ttl), [Worker Pi 2, Niagara](central/examples/live-bench/worker-pi-2-niagara.ttl), and [unified](central/examples/live-bench/unified.ttl). Device names are generic.
+Live Turtle from the bench: [Worker Pi 1, BACpypes3](examples/models/worker-pi-1-bacpypes3.ttl), [Worker Pi 2, Niagara](examples/models/worker-pi-2-niagara.ttl), and [central aggregate](examples/models/central-aggregated.ttl). Generic device names; regenerate via [examples/models/README.md](examples/models/README.md).
 
 ## Further reading
 

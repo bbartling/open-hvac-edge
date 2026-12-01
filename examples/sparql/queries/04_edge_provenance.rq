@@ -1,0 +1,8 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?graph ?edge ?site WHERE {
+  ?graph <urn:central:edge> ?edge ;
+         <urn:central:site> ?site ;
+         rdf:type <urn:central:EdgeGraph> .
+}
+ORDER BY ?edge
