@@ -40,4 +40,4 @@ Put only the points you need in `var/points.csv` (or mount `./var`). The service
 
 Copy `EDGE_SECRET_KEY` and `EDGE_USERS` from `.env.example`. API routes need `Authorization: Bearer …`. `GET /api/export.zip` is the 223P model the central collector pulls.
 
-For the full configuration table, SD-card defaults, and Open-FDD UI contract, see the previous long-form notes in git history or run `docker compose config` against your `.env`.
+Full configuration table, auth, HTTP routes, DuckDB/Parquet, memory and SD-card notes: [docs/configuration.md](docs/configuration.md). Open-FDD UI contract: [contract/README.md](contract/README.md).
