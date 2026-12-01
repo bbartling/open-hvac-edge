@@ -1,0 +1,10 @@
+PREFIX ref: <https://brickschema.org/schema/Brick/ref#>
+PREFIX s223: <http://data.ashrae.org/standard223#>
+
+# BACnet refs on the bench FEC (device instance 5007). Run on each worker TTL;
+# `compare_edges.py` prints how many refs overlap between the two edge exports.
+SELECT (COUNT(DISTINCT ?ref) AS ?fecRefs) WHERE {
+  ?point s223:hasExternalReference ?ext .
+  ?ext ref:BACnetURI ?ref .
+  FILTER(STRSTARTS(STR(?ref), "bacnet://5007/"))
+}

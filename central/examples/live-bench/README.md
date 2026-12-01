@@ -1,3 +1,9 @@
-# Live bench
+# Live bench (moved)
 
-The union fails 223P SHACL because the two Pi configs differ: Worker Pi 1's points file reads `present-value` on six File objects, which have none (the station proxies read `file-size`), and it has no writable column, so value objects default to actuatable where the station proxies them read-only.
+Live Worker Pi exports and the central union now live under **[examples/models/](../../../examples/models/)**:
+
+- `worker-pi-1-bacpypes3.ttl`
+- `worker-pi-2-niagara.ttl`
+- `central-aggregated.ttl`
+
+The union may still fail full 223P SHACL when the two points files disagree (File objects vs station proxies, writable defaults). Per-edge TTLs are the authoritative edge models.

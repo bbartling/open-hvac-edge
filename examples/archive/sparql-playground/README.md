@@ -14,9 +14,9 @@ A small tutorial API for **building data**:
 
 This repo uses SQLite as a stand-in historian. A real site would use Timescale, Influx, or a data lake; the API shape stays the same.
 
+**Archived:** run locally with `uvicorn` (see below). Active bench SPARQL lessons are in [../../sparql/](../../sparql/).
+
 **Demo site:** BUILDING_50 with AHU_1 and AHU_2.  
-**Wake (after Render sleep):** <https://sparql-playground.onrender.com/health>  
-**Live API docs (Swagger):** <https://sparql-playground.onrender.com/docs>  
 **Example queries:** [scripts/sparql/](scripts/sparql/) · [docs/sparql_queries.md](docs/sparql_queries.md)
 
 ## Try it in Swagger

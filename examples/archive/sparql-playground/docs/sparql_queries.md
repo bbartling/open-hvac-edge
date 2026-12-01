@@ -1,7 +1,7 @@
 # SPARQL queries to try
 
 Paste these into Swagger → **POST** `/api/sparql`  
-(live: <https://sparql-playground.onrender.com/docs>).
+(run the local API after `uvicorn brickts.api.app:app`).
 
 Every query needs the prefixes below (copy them with the query).
 

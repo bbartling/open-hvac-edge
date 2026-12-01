@@ -1,0 +1,9 @@
+PREFIX s223: <http://data.ashrae.org/standard223#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?equip (COUNT(DISTINCT ?point) AS ?pointCount) WHERE {
+  ?equip a s223:Equipment ;
+         s223:hasProperty ?point .
+}
+GROUP BY ?equip
+ORDER BY ?equip

@@ -16,7 +16,6 @@ jobs:
             pyproject.toml \
             examples/edge-microdot/pyproject.toml \
             examples/live-ingest/pyproject.toml \
-            examples/sparql-playground/pyproject.toml \
             central/pyproject.toml
           python scripts/ot_protocol_watch.py --verify
   pytest:

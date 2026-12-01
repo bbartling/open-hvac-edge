@@ -4,7 +4,7 @@ The REST contract between the Open-FDD web UI and any host backend, a reference 
 
 | Path | What |
 |---|---|
-| [`../openapi/open-fdd-ui-api.yaml`](../openapi/open-fdd-ui-api.yaml) | OpenAPI 3.1 contract. `info.version` is the contract's own semver, independent of the app version. |
+| [`open-fdd-ui-api.yaml`](open-fdd-ui-api.yaml) | OpenAPI 3.1 contract. `info.version` is the contract's own semver, independent of the app version. |
 | `mock/server.mjs` | Reference backend, Node 22 stdlib only, synthetic in-memory fixtures (`mock/fixtures.mjs`). |
 | `test/run.mjs` | Contract suite any backend can run. |
 | `test/selftest.mjs` | Runs the suite against the mock in three host profiles (CI). |

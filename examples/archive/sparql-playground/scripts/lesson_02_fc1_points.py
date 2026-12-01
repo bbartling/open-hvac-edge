@@ -10,6 +10,8 @@ uv run python scripts/lesson_02_fc1_points.py
 
 from __future__ import annotations
 
+import os
+
 from lesson_helpers import (  # noqa: E402
     banner,
     client,
@@ -20,7 +22,7 @@ from lesson_helpers import (  # noqa: E402
 )
 
 # --- edit these (keep in sync across lesson_0*.py if you chain them) ---------
-BASE_URL = "https://sparql-playground.onrender.com"
+BASE_URL = os.environ.get("SPARQL_PLAYGROUND_URL", "http://127.0.0.1:8000")
 # BASE_URL = "http://127.0.0.1:8000"
 
 EQUIPMENT = "AHU_1"

@@ -26,7 +26,7 @@ PYPROJECTS = (
     ROOT / "pyproject.toml",
     ROOT / "examples" / "edge-microdot" / "pyproject.toml",
     ROOT / "examples" / "live-ingest" / "pyproject.toml",
-    ROOT / "examples" / "sparql-playground" / "pyproject.toml",
+    ROOT / "examples" / "archive" / "sparql-playground" / "pyproject.toml",
 )
 PIN = re.compile(r"^([A-Za-z0-9_.-]+)==([^\s#]+)\s*$")
 DEP = re.compile(r"^([A-Za-z0-9_.-]+)==([^\s,\]]+)")
