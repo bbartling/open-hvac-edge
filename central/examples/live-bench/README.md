@@ -1,6 +1,6 @@
 # Live bench (moved)
 
-Live Worker Pi exports and the central union now live under **[examples/models/](../../examples/models/)**:
+Live Worker Pi exports and the central union now live under **[examples/models/](../../../examples/models/)**:
 
 - `worker-pi-1-bacpypes3.ttl`
 - `worker-pi-2-niagara.ttl`

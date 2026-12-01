@@ -5,7 +5,7 @@ timeseries are reached **only through the model** ([Brick timeseries storage](ht
 Here: FastAPI + read-only SPARQL + SQLite stand-in TSDB + Swagger at `/docs`. Lessons: `scripts/lesson_0*.py`.
 
 - **Locked decisions:** [`agent_spec/ARCHITECTURE.md`](agent_spec/ARCHITECTURE.md)
-- **Build plan (if rebuilding from scratch):** [`.cursor/plans/sparql_playground_build.plan.md`](.cursor/plans/sparql_playground_build.plan.md)
+- **Build plan (if rebuilding from scratch):** `.cursor/plans/sparql_playground_build.plan.md` (not included in this archive)
 
 ```
 CSV ──bootstrap──▶ TimeseriesStore (samples: timeseries_id, ts, value)
