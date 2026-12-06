@@ -778,7 +778,7 @@
     bacnet:object-name "bacnet://5007/file,12" ;
     bacnet:object-type "file" ;
     bacnet:objectOf <bacnet://5007> ;
-    bacnet:property-identifier "present-value" ;
+    bacnet:property-identifier "file-size" ;
     ref:BACnetURI "bacnet://5007/file,12" .
 
 <https://example.org/bench/bacnet-ref/4f179a0c3f3f463f6bf0> a s223:BACnetExternalReference,
@@ -1006,7 +1006,7 @@
     bacnet:object-name "bacnet://5007/file,1" ;
     bacnet:object-type "file" ;
     bacnet:objectOf <bacnet://5007> ;
-    bacnet:property-identifier "present-value" ;
+    bacnet:property-identifier "file-size" ;
     ref:BACnetURI "bacnet://5007/file,1" .
 
 <https://example.org/bench/bacnet-ref/994fd2b4a1dc4279bbde> a s223:BACnetExternalReference,
@@ -1126,7 +1126,7 @@
     bacnet:object-name "bacnet://5007/file,11" ;
     bacnet:object-type "file" ;
     bacnet:objectOf <bacnet://5007> ;
-    bacnet:property-identifier "present-value" ;
+    bacnet:property-identifier "file-size" ;
     ref:BACnetURI "bacnet://5007/file,11" .
 
 <https://example.org/bench/bacnet-ref/b364d6fb7f030c2621f0> a s223:BACnetExternalReference,
@@ -1234,7 +1234,7 @@
     bacnet:object-name "bacnet://5007/file,2" ;
     bacnet:object-type "file" ;
     bacnet:objectOf <bacnet://5007> ;
-    bacnet:property-identifier "present-value" ;
+    bacnet:property-identifier "file-size" ;
     ref:BACnetURI "bacnet://5007/file,2" .
 
 <https://example.org/bench/bacnet-ref/d87095fa1388247b2e62> a s223:BACnetExternalReference,
@@ -1282,7 +1282,7 @@
     bacnet:object-name "bacnet://5007/file,25" ;
     bacnet:object-type "file" ;
     bacnet:objectOf <bacnet://5007> ;
-    bacnet:property-identifier "present-value" ;
+    bacnet:property-identifier "file-size" ;
     ref:BACnetURI "bacnet://5007/file,25" .
 
 <https://example.org/bench/bacnet-ref/e380eb33161f62ba2f4d> a s223:BACnetExternalReference,
@@ -1390,7 +1390,7 @@
     bacnet:object-name "bacnet://5007/file,3" ;
     bacnet:object-type "file" ;
     bacnet:objectOf <bacnet://5007> ;
-    bacnet:property-identifier "present-value" ;
+    bacnet:property-identifier "file-size" ;
     ref:BACnetURI "bacnet://5007/file,3" .
 
 <https://example.org/bench/bacnet-ref/fd4acec8bfeb7480dcc3> a s223:BACnetExternalReference,
