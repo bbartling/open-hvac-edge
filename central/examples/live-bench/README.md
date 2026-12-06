@@ -6,4 +6,4 @@ Live Worker Pi exports and the central union now live under **[examples/models/]
 - `worker-pi-2-niagara.ttl`
 - `central-aggregated.ttl`
 
-The union may still fail full 223P SHACL when the two points files disagree (File objects vs station proxies, writable defaults). Per-edge TTLs are the authoritative edge models.
+Both per-edge models pass official 223P SHACL. The union still fails where the edges type the same point differently (actuatable vs observable); counts are in [VALIDATION.md](../../../examples/models/VALIDATION.md).

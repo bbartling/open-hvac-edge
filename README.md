@@ -84,7 +84,7 @@ Central collector prototypes (TTL pull, SPARQL client, pandas range check) live 
 
 `central/` runs on a Windows PC or a Linux host, including the PC that runs the Niagara station. It pulls each edge's `export.zip` over HTTPS, or accepts an authenticated push, and merges the Turtle into one 223P dataset. It does not connect to controllers. Default port **8780**. Quick start, including the firewall rule: [central/README.md](central/README.md).
 
-Live Turtle from the bench: [Worker Pi 1, BACpypes3](examples/models/worker-pi-1-bacpypes3.ttl), [Worker Pi 2, Niagara](examples/models/worker-pi-2-niagara.ttl), and [central aggregate](examples/models/central-aggregated.ttl). Generic device names; regenerate via [examples/models/README.md](examples/models/README.md).
+Live Turtle from the bench: [Worker Pi 1, BACpypes3](examples/models/worker-pi-1-bacpypes3.ttl), [Worker Pi 2, Niagara](examples/models/worker-pi-2-niagara.ttl), and the [central aggregate](examples/models/central-aggregated.ttl) ([TriG, one named graph per edge](examples/models/central-aggregated.trig)). Both edge models pass official 223P SHACL: [VALIDATION.md](examples/models/VALIDATION.md). Generic device names; regenerate via [examples/models/README.md](examples/models/README.md).
 
 ## Further reading
 

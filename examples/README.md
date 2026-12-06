@@ -9,6 +9,8 @@ Small, read-only lessons for the two-Pi bench and central collector. Test and SH
 | [models/worker-pi-1-bacpypes3.ttl](models/worker-pi-1-bacpypes3.ttl) | Worker Pi 1 — BACnet/IP (FEC device **5007**) |
 | [models/worker-pi-2-niagara.ttl](models/worker-pi-2-niagara.ttl) | Worker Pi 2 — Niagara / baskStream |
 | [models/central-aggregated.ttl](models/central-aggregated.ttl) | Central union with edge provenance |
+| [models/central-aggregated.trig](models/central-aggregated.trig) | Same dataset, one named graph per edge |
+| [models/VALIDATION.md](models/VALIDATION.md) | Official 223P SHACL results for all three |
 | [bench-scan.ttl](bench-scan.ttl) | Synthetic BACnet scan for unit tests (`reconcile` CLI) |
 
 ## SPARQL
@@ -17,7 +19,7 @@ Small, read-only lessons for the two-Pi bench and central collector. Test and SH
 
 ## FDD (sensor sweeps)
 
-[fdd/README.md](fdd/README.md) — DuckDB `SV-*` rules and `run_sensor_sweep.py`.
+[fdd/README.md](fdd/README.md) — DuckDB `SV-*` rules on real FEC history from Worker Pi 1 (`run_sensor_sweep.py --parquet data/fec-sample --replay`).
 
 ## Edge services
 
