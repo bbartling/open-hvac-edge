@@ -12,7 +12,7 @@ dependencies = [
     "microdot==2.8.0",
     "duckdb==2.0.1",
     "tzdata==2026.6",
-    "bacpypes3==0.1.0",
+    "bacpypes3==0.1.1",
     "rdflib==7.6.0",
     "pyyaml==6.0.4",
     "msgpack==1.2.4",
