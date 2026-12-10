@@ -6,7 +6,7 @@ license = {text = "MIT"}
 requires-python = ">=3.12"
 dependencies = [
     "aiosqlite>=0.22.1",
-    "brickschema>=0.8,<0.9",
+    "brickschema>=0.8,<0.10",
     "fastapi>=0.115,<1",
     "httpx>=0.27,<1",
     "open-fdd[oracle]>=4.4.9,<5",
