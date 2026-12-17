@@ -17,7 +17,7 @@ dependencies = [
     "bacpypes3==0.1.0",
     "rdflib==7.6.0",
     "pyoxigraph==0.5.13",
-    "ontoenv==0.6.4",
+    "ontoenv==0.7.0",
     "pyshifty==0.6.0",
     "pyshacl==0.40.2",
     "pyyaml==6.0.4",
