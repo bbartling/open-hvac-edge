@@ -179,7 +179,7 @@ services:
   # snapshots. This hands it to uid 1000 before the edge service starts.
   var-init:
     profiles: ["bacnet", "niagara"]
-    image: caddy:2@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
+    image: caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     user: "0"
     entrypoint: ["chown", "-R", "1000:1000", "/var-data"]
     restart: "no"
@@ -197,7 +197,7 @@ services:
       - ./var:/var-data
 
   caddy:
-    image: caddy:2@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
+    image: caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     network_mode: host
     restart: unless-stopped
     read_only: true
