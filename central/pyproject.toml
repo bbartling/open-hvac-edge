@@ -9,7 +9,7 @@ description = "Read-only collector that merges edge 223P exports into one graph"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
-dependencies = ["rdflib==7.6.0", "pyyaml==6.0.4"]
+dependencies = ["rdflib==7.6.0", "pyyaml==6.0.5"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.2.0"]
