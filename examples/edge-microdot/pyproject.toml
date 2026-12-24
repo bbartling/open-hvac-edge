@@ -14,7 +14,7 @@ dependencies = [
     "tzdata==2026.6",
     "bacpypes3==0.1.0",
     "rdflib==7.6.0",
-    "pyyaml==6.0.4",
+    "pyyaml==6.0.5",
     "msgpack==1.2.4",
     "websocket-client==1.9.2",
     "requests==2.34.2",
